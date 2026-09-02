@@ -183,24 +183,32 @@ export const REVIEWS_DATA: Review[] = [
 // FAQ Data
 export const FAQ_DATA: FAQItem[] = [
     {
-        question: "Com que frequência devo ir ao podólogo?",
-        answer: "A frequência ideal varia de acordo com cada caso. Para manutenção e prevenção, uma visita mensal ou a cada 45 dias é recomendada. Em casos de tratamentos específicos, o profissional indicará o intervalo correto."
+        question: "Onde encontrar uma podóloga perto de mim em Campo Belo e Zona Sul de SP?",
+        answer: "A clínica da Dra. Sandra Barreto está situada no Campo Belo, na Rua Vieira de Morais, 1466 (CEP 04617-005). Possui localização privilegiada a menos de 800m do coração do bairro e a poucos minutos de Moema, Brooklin, Vila Olímpia e Itaim Bibi, com fácil estacionamento e acesso."
+    },
+    {
+        question: "A Dra. Sandra Barreto realiza atendimento de podologia a domicílio perto de mim?",
+        answer: "Sim! Oferecemos podologia domiciliar (home care) em toda a Zona Sul de SP (Campo Belo, Moema, Brooklin, etc.). É o serviço ideal para idosos, pessoas com mobilidade reduzida, pacientes acamados ou quem deseja o conforto de ser atendido em casa com materiais 100% esterilizados em autoclave."
+    },
+    {
+        question: "A clínica está aberta agora? Como funciona o atendimento de emergência ou no sábado?",
+        answer: "Nosso horário de funcionamento é de segunda a sexta-feira das 08:00 às 19:00 e aos sábados das 08:00 às 14:00. Para casos agudos de dor (unha encravada com pus, inflamação severa), disponibilizamos encaixes rápidos de urgência diretamente pelo WhatsApp (11) 95285-1860."
     },
     {
         question: "O tratamento de unha encravada dói?",
-        answer: "Utilizamos técnicas modernas e, se necessário, anestésicos locais para minimizar qualquer desconforto. Nosso objetivo é que o procedimento seja o mais tranquilo e indolor possível."
+        answer: "Não! Utilizamos técnicas clínicas especializadas, instrumentais cirúrgicos finos e procedimentos indolores que promovem o alívio imediato da dor e da pressão provocada pela espícula (canto da unha)."
+    },
+    {
+        question: "A clínica atende em um raio de até 800m no Campo Belo?",
+        answer: "Sim! Se você está em um raio de até 800 metros ou alguns minutos de caminhada da Rua Vieira de Morais, você chega à clínica rapidamente. Também atendemos toda a vizinhança de Moema e Brooklin com facilidade."
     },
     {
         question: "Qual a diferença entre o trabalho do podólogo e da pedicure?",
-        answer: "A pedicure realiza um trabalho estético de embelezamento das unhas e pés. O podólogo é um profissional da área da saúde, com formação técnica para tratar afecções e patologias dos pés, como unhas encravadas, calos, micoses, e realizar cuidados preventivos em pés diabéticos."
+        answer: "A pedicure realiza um trabalho estético de corte e esmaltação. O podólogo é um profissional da área da saúde, capacitado para diagnosticar e tratar afecções e patologias dos pés (unhas encravadas, calos profundos, micoses com laserterapia, verrugas plantares causadas pelo vírus HPV e cuidados preventivos para pés diabéticos)."
     },
     {
-        question: "Quais os horários de atendimento e como entrar em contato?",
-        answer: "Atendemos de Segunda a Sexta-feira das 9h às 20h e aos Sábados das 9h às 13h. Você pode falar diretamente conosco através do nosso WhatsApp (11) 95285-1860 ou ligar para tirar dúvidas e agendar sua visita."
-    },
-    {
-        question: "Atendem por convênio médico?",
-        answer: "No momento, não atendemos por convênio médico, mas emitimos recibo para que você possa solicitar o reembolso, caso seu plano ofereça essa opção."
+        question: "Como agendar uma consulta com a Dra. Sandra Barreto?",
+        answer: "O agendamento é 100% direto e sem burocracia via WhatsApp no número (11) 95285-1860. Você conversa diretamente com nossa equipe para tirar dúvidas sobre seu caso e reservar seu horário no consultório ou a domicílio."
     }
 ];
 

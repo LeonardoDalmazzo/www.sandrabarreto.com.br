@@ -11,12 +11,66 @@ export type LocationConfig = {
 };
 
 export const LOCATION_CONFIGS: Record<string, LocationConfig> = {
-    // HIGH-INTENT Landing Page
+    // HIGH-INTENT Landing Page - Top Search Console Query (#1: 2.108 impressões)
     'podologa-perto-de-mim': {
-        heroTitle: <>Sua <span className="text-brand-secondary">Podóloga Profissional Local</span> Perto de Mim</>,
-        heroSubtitle: <p>Atendimento clínico no coração da Zona Sul, no <strong>Campo Belo</strong>. Acesso rápido para <strong>Moema, Brooklin e Itaim</strong>. Alívio de dores, tratamento de viroses (verruga plantar) e onicomicose.</p>,
-        seoTitle: "Podóloga Perto de Mim em Campo Belo • Dra. Sandra Barreto • Profissional Local",
-        seoDesc: "Procurando podóloga perto de você? Dra. Sandra Barreto, profissional local no Campo Belo, atende com foco em alívio imediato de dores e unhas encravadas."
+        heroTitle: <>Sua <span className="text-brand-secondary">Podóloga Perto de Mim</span> no Campo Belo SP</>,
+        heroSubtitle: <p>Procurando <strong>"podóloga perto de mim"</strong>? Dra. Sandra Barreto atende no coração da Zona Sul, na <strong>R. Vieira de Morais, 1466</strong> (a poucos passos de Moema, Brooklin e Itaim Bibi). Alívio rápido para unha encravada, micoses e verrugas com nota máxima 5.0 ⭐ no Google.</p>,
+        seoTitle: "Podóloga Perto de Mim em Campo Belo SP • Dra. Sandra Barreto",
+        seoDesc: "⭐ 5.0 no Google. Podóloga perto de você no Campo Belo e Zona Sul SP. Atendimento no consultório e a domicílio para unha encravada e micoses. WhatsApp!"
+    },
+    // Top Search Console Query #8: "podólogo perto de mim" (126 impressões)
+    'podologo-perto-de-mim': {
+        heroTitle: <>Encontre seu <span className="text-brand-secondary">Podólogo Perto de Mim</span> no Campo Belo</>,
+        heroSubtitle: <p>Atendimento podológico de alta precisão com a <strong>Dra. Sandra Barreto</strong>. Alívio de dor, desbaste de calosidades, tratamento a laser para onicomicose e cuidados para pé diabético na Zona Sul de SP.</p>,
+        seoTitle: "Podólogo Perto de Mim em Campo Belo SP • Dra. Sandra Barreto",
+        seoDesc: "Buscando podólogo perto de você? Dra. Sandra Barreto atende no Campo Belo e Zona Sul SP. Biossegurança 100% esterilizada e alívio imediato da dor. Agende!"
+    },
+    // Top Search Console Query #9: "podologia a domicílio perto de mim" (17 impressões, pos 6.0)
+    'podologia-a-domicilio-perto-de-mim': {
+        heroTitle: <><span className="text-brand-secondary">Podologia a Domicílio</span> Perto de Mim • Home Care SP</>,
+        heroSubtitle: <p>Atendimento humanizado e seguro no conforto da sua residência. Especialista no cuidado de <strong>idosos, pessoas acamadas, pés diabéticos e pacientes com dificuldade de locomoção</strong> no Campo Belo, Moema e Brooklin.</p>,
+        seoTitle: "Podologia a Domicílio Perto de Mim SP • Home Care Especializado",
+        seoDesc: "Podologia a domicílio na Zona Sul de SP. Dra. Sandra Barreto realiza atendimento home care no Campo Belo, Moema, Brooklin e região. Fale no WhatsApp!"
+    },
+    'podologia-a-domicilio': {
+        heroTitle: <><span className="text-brand-secondary">Podologia a Domicílio</span> em São Paulo • Home Care</>,
+        heroSubtitle: <p>Leve o cuidado clínico aos pés de quem você ama sem sair de casa. Materiais esterilizados em autoclave e protocolo hospitalar de biossegurança.</p>,
+        seoTitle: "Podologia a Domicílio SP • Sandra Barreto Home Care",
+        seoDesc: "Atendimento podológico em casa no Campo Belo, Moema e Brooklin. Cuidados especializados para pés diabéticos e idosos. Agende sua visita!"
+    },
+    // Top Search Console Queries #2, #3, #4: "podologia campo belo" / "podologa campo belo"
+    'podologia-campo-belo': {
+        heroTitle: <>Clínica de <span className="text-brand-secondary">Podologia no Campo Belo</span> • Sandra Barreto</>,
+        heroSubtitle: <p>Localizada na <strong>Rua Vieira de Morais, 1466</strong>, oferecemos a mais avançada estrutura clínica para a saúde dos seus pés no Campo Belo. Agende sua avaliação presencial ou atendimento domiciliar.</p>,
+        seoTitle: "Podologia no Campo Belo SP • Dra. Sandra Barreto • Nota 5.0",
+        seoDesc: "Procurando podologia no Campo Belo? Atendimento de referência para unhas encravadas, micoses e calos na R. Vieira de Morais, 1466. Agende no WhatsApp!"
+    },
+    'podologa-campo-belo': {
+        heroTitle: <>Sua <span className="text-brand-secondary">Podóloga no Campo Belo SP</span> • Sandra Barreto</>,
+        heroSubtitle: <p>Mais de 15 anos de experiência clínica no bairro do Campo Belo. Atendimento acolhedor, pontual e com esterilização cirúrgica em autoclave.</p>,
+        seoTitle: "Podóloga no Campo Belo SP • Dra. Sandra Barreto • Especialista",
+        seoDesc: "Podóloga de referência no Campo Belo. Tratamento definitivo para unha encravada e saúde dos pés na R. Vieira de Morais. Chame no WhatsApp!"
+    },
+    // Top Search Console Query #6: "podologia perto de mim dentro de 800 m"
+    'podologia-perto-de-mim-dentro-de-800m': {
+        heroTitle: <>Podologia Perto de Mim <span className="text-brand-secondary">Dentro de 800m no Campo Belo</span></>,
+        heroSubtitle: <p>Está a poucos passos de nossa clínica na <strong>R. Vieira de Morais, 1466</strong>. Atendimento ágil a menos de 800 metros de você com alívio imediato da dor e horários flexíveis.</p>,
+        seoTitle: "Podologia Perto de Mim Dentro de 800m • Campo Belo SP",
+        seoDesc: "Clínica de podologia a menos de 800m no Campo Belo. Atendimento rápido para unha encravada, micoses e calosidades. Fale direto no WhatsApp!"
+    },
+    // Top Search Console Query #10: "podologia zona sul sp"
+    'podologia-zona-sul-sp': {
+        heroTitle: <>Podologia na <span className="text-brand-secondary">Zona Sul de SP</span> • Dra. Sandra Barreto</>,
+        heroSubtitle: <p>Clínica com fácil acesso via Av. Washington Luís, Av. Roberto Marinho e Av. Santo Amaro. Atendimento de ponta para toda a Zona Sul de São Paulo.</p>,
+        seoTitle: "Podologia Zona Sul SP • Dra. Sandra Barreto • Campo Belo",
+        seoDesc: "A melhor clínica de podologia na Zona Sul de SP. Atendimento no Campo Belo, Moema e Brooklin. Consultório e Domiciliar. Agende sua consulta!"
+    },
+    // Top Search Console Query #14: "podologa brooklin"
+    'podologa-brooklin': {
+        heroTitle: <>Sua <span className="text-brand-secondary">Podóloga no Brooklin</span> • Sandra Barreto</>,
+        heroSubtitle: <p>Atendimento a poucos minutos da Berrini e Brooklin Novo. Tratamento de unha encravada, verrugas plantares e podologia preventiva com especialista qualificada.</p>,
+        seoTitle: "Podóloga no Brooklin SP • Dra. Sandra Barreto • Tratamentos",
+        seoDesc: "Podologia clínica pertinho do Brooklin e Berrini. Alívio de unhas encravadas, calos e tratamentos a laser. Agende seu horário pelo WhatsApp!"
     },
     // São Paulo Neighborhoods
     'moema': {

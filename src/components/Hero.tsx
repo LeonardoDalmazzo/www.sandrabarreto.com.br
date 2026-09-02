@@ -56,7 +56,39 @@ const Hero: React.FC<HeroProps> = ({ title, subtitle }) => {
                         Falar no WhatsApp
                         <svg className="w-5 h-5 ml-2 -mr-1 transition-transform group-hover:translate-x-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd"></path></svg>
                     </a>
-                    <p className="mt-4 text-sm text-gray-600">Clique para falar diretamente via WhatsApp!</p>
+                    <p className="mt-3 text-sm font-medium text-gray-700">Resposta rápida via WhatsApp para alívio imediato e agendamentos</p>
+
+                    {/* Proximity & Trust Micro-Badges aligned with Google Search Console queries */}
+                    <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3 w-full max-w-4xl text-left">
+                        <div className="bg-white/95 backdrop-blur-sm p-3.5 rounded-xl border border-teal-100 shadow-sm flex items-start gap-2.5">
+                            <span className="text-amber-500 text-lg leading-none mt-0.5">⭐</span>
+                            <div>
+                                <p className="text-xs font-bold text-gray-900">5.0 no Google</p>
+                                <p className="text-[11px] text-gray-600">142 avaliações reais</p>
+                            </div>
+                        </div>
+                        <div className="bg-white/95 backdrop-blur-sm p-3.5 rounded-xl border border-teal-100 shadow-sm flex items-start gap-2.5">
+                            <span className="text-brand-primary text-lg leading-none mt-0.5">📍</span>
+                            <div>
+                                <p className="text-xs font-bold text-gray-900">R. Vieira de Morais, 1466</p>
+                                <p className="text-[11px] text-gray-600">Campo Belo (Raio &lt;800m)</p>
+                            </div>
+                        </div>
+                        <div className="bg-white/95 backdrop-blur-sm p-3.5 rounded-xl border border-teal-100 shadow-sm flex items-start gap-2.5">
+                            <span className="text-teal-600 text-lg leading-none mt-0.5">🚗</span>
+                            <div>
+                                <p className="text-xs font-bold text-gray-900">Consultório & Domiciliar</p>
+                                <p className="text-[11px] text-gray-600">Home Care na Zona Sul</p>
+                            </div>
+                        </div>
+                        <div className="bg-white/95 backdrop-blur-sm p-3.5 rounded-xl border border-teal-100 shadow-sm flex items-start gap-2.5">
+                            <span className="text-emerald-600 text-lg leading-none mt-0.5">🕒</span>
+                            <div>
+                                <p className="text-xs font-bold text-gray-900">Seg a Sex 8h-19h • Sáb 8h-14h</p>
+                                <p className="text-[11px] text-gray-600">Encaixes rápidos de urgência</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
