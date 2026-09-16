@@ -1,10 +1,7 @@
 {
   "name": "Podologia Sandra Barreto",
-  "description": "Podóloga Sandra Barreto • Podologia clínica no Campo Belo e Zona Sul de SP. Atendimento no consultório e domiciliar. Unhas encravadas, micoses e verrugas.",
+  "description": "Podóloga Sandra Barreto em Campo Belo • Atendimento domiciliar e no consultório. Especialista em podologia clínica, unha encravada e saúde dos pés na Zona Sul de SP.",
   "requestFramePermissions": [
     "geolocation"
-  ],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
   ]
 }
