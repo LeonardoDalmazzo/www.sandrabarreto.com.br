@@ -36,4 +36,6 @@ Os ZIPs finais podem ser versionados no Git; apenas arquivos temporarios sao ign
 
 O ZIP contem apenas `index.html`, `pages/`, `assets/`, `robots.txt` e `sitemap.xml`. Nao exige instalacao de dependencias ou compilacao. O envio e a extracao na hospedagem sao feitos separadamente da release no Git.
 
+O dominio configurado nos metadados, URLs canonicas, `robots.txt` e `sitemap.xml` e `https://sandrabarretopodologia.com.br`. Se a hospedagem usar outro dominio, atualize esses enderecos e gere um novo pacote antes do deploy.
+
 Gerar um ZIP nao publica o site nem cria uma release no Git.
