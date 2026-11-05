@@ -66,12 +66,12 @@ As imagens acessíveis foram copiadas dos endereços originais. Duas imagens do 
 Para gerar um ZIP contendo somente os arquivos publicáveis:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/gerar-deploy.ps1 -Versao 1.0.0
+powershell -ExecutionPolicy Bypass -File scripts/gerar-deploy.ps1 -Versao 1.0.1
 ```
 
-Extraia `deploy/sandra-barreto-site-hostgator-v1.0.0.zip` diretamente na pasta do domínio. Não envie `.git`, `scripts`, `components` ou arquivos de documentação. Para atualizar, envie novamente os arquivos alterados. Se existir um `index.php` de outro site, confira qual página inicial o servidor está usando antes de substituir qualquer arquivo.
+Extraia `deploy/sandra-barreto-site-hostgator-v1.0.1.zip` diretamente na pasta do domínio. Não envie `.git`, `scripts`, `components` ou arquivos de documentação. Para atualizar, envie novamente os arquivos alterados. Se existir um `index.php` de outro site, confira qual página inicial o servidor está usando antes de substituir qualquer arquivo.
 
-Os caminhos dos recursos são relativos, permitindo prévia em subpastas. Os metadados canônicos, Open Graph, JSON-LD, `robots.txt` e `sitemap.xml` usam `https://sandrabarretopodologia.com.br`, conforme o projeto original. Atualize esses endereços caso publique em outro domínio ou subdiretório. A navegação não precisa de regras de SPA no `.htaccess`.
+Os caminhos dos recursos são relativos, permitindo prévia em subpastas. Os metadados canônicos, Open Graph, JSON-LD, `robots.txt` e `sitemap.xml` usam o domínio de publicação confirmado: `https://www.sandrabarreto.com.br`. A navegação não precisa de regras de SPA no `.htaccess`.
 
 ## Verificação
 
@@ -96,4 +96,4 @@ Cada release deve manter a mesma versao nestes pontos:
 
 O desenvolvimento segue `feature/*` ou `fix/*` → `develop` → `main`. Valide a `develop` e atualize o changelog antes de integrar uma release em `main`. O gerador recebe a versao sem `v`, verifica o conteudo do ZIP e impede sobrescrever pacotes existentes. Gerar um pacote nao cria commit, tag nem publica o site.
 
-Consulte [deploy/README.md](deploy/README.md) para o fluxo de empacotamento e as instrucoes do primeiro deploy. A versao `1.0.0` identifica a primeira release em `main`, com tag `v1.0.0` e pacote `deploy/sandra-barreto-site-hostgator-v1.0.0.zip`. A publicacao na hospedagem e feita separadamente.
+Consulte [deploy/README.md](deploy/README.md) para o fluxo de empacotamento e as instrucoes do primeiro deploy. A versao atual e `1.0.1`, com tag `v1.0.1` e pacote `deploy/sandra-barreto-site-hostgator-v1.0.1.zip`, corrigindo o dominio de publicacao. A primeira release `v1.0.0` permanece no historico. A publicacao na hospedagem e feita separadamente.

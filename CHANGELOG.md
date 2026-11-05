@@ -6,6 +6,23 @@ Este projeto usa SemVer. Mudancas relevantes sao agrupadas por tipo de Conventio
 
 - Nenhuma mudanca adicional registrada.
 
+## v1.0.1 - 2026-11-05
+
+### Metadados
+
+- Estado: correcao do dominio de publicacao em `main`, preparada para o primeiro deploy na HostGator.
+- Tag: `v1.0.1`.
+- Artefato: `deploy/sandra-barreto-site-hostgator-v1.0.1.zip`.
+
+### Correcoes (fix)
+
+- Configura `https://www.sandrabarreto.com.br` nas 29 paginas, URLs canonicas, Open Graph, JSON-LD, links internos absolutos, componentes, `robots.txt` e `sitemap.xml`.
+
+### Empacotamento (build)
+
+- Gera o pacote v1.0.1 com o dominio confirmado e confere todos os 58 arquivos publicaveis.
+- Preserva o pacote e a tag v1.0.0 como historico da primeira release.
+
 ## v1.0.0 - 2026-11-05
 
 ### Metadados
