@@ -1,15 +1,7 @@
-# Logs
-logs
+# Arquivos locais e logs
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-node_modules
-dist
-dist-ssr
+# Temporarios do empacotamento (ZIPs finais ficam versionados)
+/deploy/.tmp-*
 *.local
 
 # Editor directories and files
