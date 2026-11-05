@@ -81,7 +81,7 @@ py scripts/validate-site.py
 
 O verificador usa apenas a biblioteca padrão do Python e confere páginas, arquivos locais, âncoras, títulos, JSON-LD, tokens CSS e remoção da stack anterior. A publicação não depende do Python.
 
-Desenvolvimento na branch `feature/migracao-html-css-js`, criada a partir de `develop`. Integração e releases seguem `feature/* → develop → main`.
+A migracao foi desenvolvida na branch `feature/migracao-html-css-js`, criada a partir de `develop`, e integrada a primeira release em `main`. Novos trabalhos seguem `feature/*` ou `fix/*` → `develop` → `main`.
 
 ## Versionamento e releases
 
@@ -94,6 +94,6 @@ Cada release deve manter a mesma versao nestes pontos:
 - Pacote: `deploy/sandra-barreto-site-hostgator-vX.Y.Z.zip`.
 - Registro em `CHANGELOG.md`.
 
-O desenvolvimento segue `feature/*` ou `fix/*` ? `develop` ? `main`. Valide a `develop` e atualize o changelog antes de integrar uma release em `main`. O gerador recebe a versao sem `v`, verifica o conteudo do ZIP e impede sobrescrever pacotes existentes. Gerar um pacote nao cria commit, tag nem publica o site.
+O desenvolvimento segue `feature/*` ou `fix/*` → `develop` → `main`. Valide a `develop` e atualize o changelog antes de integrar uma release em `main`. O gerador recebe a versao sem `v`, verifica o conteudo do ZIP e impede sobrescrever pacotes existentes. Gerar um pacote nao cria commit, tag nem publica o site.
 
-Consulte [deploy/README.md](deploy/README.md) para o fluxo de empacotamento. A versao `1.0.0` identifica o primeiro pacote neste padrao; a release ainda aguarda fechamento no Git.
+Consulte [deploy/README.md](deploy/README.md) para o fluxo de empacotamento e as instrucoes do primeiro deploy. A versao `1.0.0` identifica a primeira release em `main`, com tag `v1.0.0` e pacote `deploy/sandra-barreto-site-hostgator-v1.0.0.zip`. A publicacao na hospedagem e feita separadamente.

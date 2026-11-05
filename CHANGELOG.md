@@ -6,12 +6,12 @@ Este projeto usa SemVer. Mudancas relevantes sao agrupadas por tipo de Conventio
 
 - Nenhuma mudanca adicional registrada.
 
-## v1.0.0 - 2026-09-25
+## v1.0.0 - 2026-11-05
 
 ### Metadados
 
-- Estado: pacote preparado localmente; release em `main` ainda nao publicada.
-- Tag sugerida: `v1.0.0`.
+- Estado: primeira release em `main`, preparada para o deploy na HostGator.
+- Tag: `v1.0.0`.
 - Artefato: `deploy/sandra-barreto-site-hostgator-v1.0.0.zip`.
 
 ### Refatoracoes (refactor)
@@ -20,7 +20,8 @@ Este projeto usa SemVer. Mudancas relevantes sao agrupadas por tipo de Conventio
 
 ### Empacotamento (build)
 
-- Substitui a pasta `dist/` por `deploy/`, preservando o ZIP anterior como legado.
+- Substitui a pasta `dist/` por `deploy/` e remove o ZIP legado sem versao.
+- Confere o pacote v1.0.0 contra todos os arquivos publicaveis da versao atual.
 - Adiciona gerador com versao obrigatoria, validacao dos arquivos do ZIP e protecao contra sobrescrita.
 - Mantem o comando anterior como encaminhamento para o gerador versionado.
 
