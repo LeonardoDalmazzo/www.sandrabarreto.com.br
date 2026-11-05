@@ -24,6 +24,16 @@ Extraia o ZIP diretamente na pasta do dominio: `index.html`, `pages/`, `assets/`
 3. Integre a versao validada em `main`, com commit `chore(release): publica vX.Y.Z` e tag anotada `vX.Y.Z`.
 4. Mantenha a mesma versao no changelog, no pacote, no commit e na tag.
 
-Os ZIPs finais podem ser versionados no Git; apenas arquivos temporarios sao ignorados. O arquivo `sandra-barreto-hostgator.zip` foi preservado como historico legado, sem versao atribuida. Novos pacotes usam exclusivamente o nome versionado.
+Os ZIPs finais podem ser versionados no Git; apenas arquivos temporarios sao ignorados. O pacote sem versao foi removido. Use exclusivamente `sandra-barreto-site-hostgator-v1.0.0.zip` para o primeiro deploy; novos pacotes devem usar uma nova versao SemVer.
+
+## Primeiro deploy - v1.0.0
+
+1. Faca backup dos arquivos existentes na pasta do dominio.
+2. Envie `sandra-barreto-site-hostgator-v1.0.0.zip` pelo Gerenciador de Arquivos da HostGator.
+3. Extraia o pacote diretamente em `public_html` ou na pasta vinculada ao dominio. O `index.html` deve ficar na raiz dessa pasta.
+4. Confira se nao existe um arquivo inicial de outro site, como `index.php`, sendo servido antes de `index.html`.
+5. Acesse o dominio com HTTPS e confira a pagina inicial, paginas internas, menu mobile, imagens e links do WhatsApp.
+
+O ZIP contem apenas `index.html`, `pages/`, `assets/`, `robots.txt` e `sitemap.xml`. Nao exige instalacao de dependencias ou compilacao. O envio e a extracao na hospedagem sao feitos separadamente da release no Git.
 
 Gerar um ZIP nao publica o site nem cria uma release no Git.
