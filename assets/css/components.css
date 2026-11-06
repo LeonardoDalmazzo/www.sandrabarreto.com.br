@@ -9,7 +9,10 @@
 .button-header:hover { background-color: var(--color-brand-primary); scale: 1.05; }
 .menu-toggle { color: var(--color-brand-primary); }
 .menu-toggle:focus { outline: 2px solid transparent; outline-offset: 2px; }
-.hero { position: relative; color: var(--color-brand-dark); min-height: 60vh; display: flex; align-items: center; overflow: hidden; }
+.hero { position: relative; isolation: isolate; color: var(--color-brand-dark); min-height: 60vh; display: flex; align-items: center; overflow: hidden; }
+.hero-picture { position: absolute; inset: var(--space-0); z-index: -20; }
+.responsive-picture { display: block; }
+.instagram-picture { height: 100%; }
 .hero-image { position: absolute; inset: var(--space-0); width: 100%; height: 100%; object-fit: cover; z-index: -20; }
 .hero-overlay { position: absolute; inset: var(--space-0); background-color: color-mix(in srgb, var(--color-white) 85%, transparent); z-index: -10; }
 .hero-content { width: 100%; max-width: var(--container-width); margin-left: auto; margin-right: auto; padding-left: var(--space-6); padding-right: var(--space-6); text-align: center; position: relative; z-index: 10; padding-top: var(--space-10); }

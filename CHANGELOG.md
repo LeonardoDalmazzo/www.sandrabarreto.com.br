@@ -6,6 +6,36 @@ Este projeto usa SemVer. Mudancas relevantes sao agrupadas por tipo de Conventio
 
 - Nenhuma mudanca adicional registrada.
 
+## v1.0.2 - 2026-11-06
+
+### Metadados
+
+- Estado: melhorias de desempenho e SEO local preparadas para publicacao, com pacote de deploy atualizado.
+- Tag: `v1.0.2`.
+- Artefato: `deploy/sandra-barreto-site-hostgator-v1.0.2.zip`.
+
+### Desempenho (perf)
+
+- Adiciona 68 variantes AVIF/WebP de 12 imagens, com selecao responsiva por `picture`, `srcset` e `sizes`, preservando os JPGs originais.
+- Declara as dimensoes reais das imagens, preserva o carregamento adiado nas secoes inferiores e ajusta a camada da imagem de capa.
+- Registra comparacao local com celular emulado: LCP da home de 3,412 s para 2,080 s e do artigo testado de 3,660 s para 1,672 s.
+
+### Correcoes (fix)
+
+- Atualiza titulo, H1, descricao e Open Graph da home com foco no Campo Belo, Sao Paulo.
+- Esclarece o endereco de atendimento nas paginas de bairros, manicure, reflexologia e unhas de gel, incluindo links compartilhados.
+- Ajusta caminhos de `srcset` na sincronizacao de componentes e amplia a validacao de arquivos e dimensoes.
+
+### Ferramentas e documentacao
+
+- Adiciona gerador opcional de imagens e ferramenta de medicao movel reproduzivel, sem dependencias novas no frontend publicado.
+- Documenta o inventario das 29 paginas, oportunidades de SEO e resultados de desempenho com suas limitacoes.
+
+### Empacotamento (build)
+
+- Gera o pacote v1.0.2 com as 29 paginas e todos os 126 arquivos publicaveis, incluindo as imagens responsivas.
+- Preserva os pacotes anteriores e atualiza as instrucoes para usar a nova release.
+
 ## v1.0.1 - 2026-11-05
 
 ### Metadados
