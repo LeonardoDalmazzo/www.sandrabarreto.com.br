@@ -3,6 +3,7 @@
 # Temporarios do empacotamento (ZIPs finais ficam versionados)
 /deploy/.tmp-*
 *.local
+__pycache__/
 
 # Editor directories and files
 .vscode/*

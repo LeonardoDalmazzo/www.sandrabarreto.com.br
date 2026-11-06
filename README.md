@@ -66,10 +66,10 @@ As imagens acessíveis foram copiadas dos endereços originais. Duas imagens do 
 Para gerar um ZIP contendo somente os arquivos publicáveis:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/gerar-deploy.ps1 -Versao 1.0.1
+powershell -ExecutionPolicy Bypass -File scripts/gerar-deploy.ps1 -Versao 1.0.2
 ```
 
-Extraia `deploy/sandra-barreto-site-hostgator-v1.0.1.zip` diretamente na pasta do domínio. Não envie `.git`, `scripts`, `components` ou arquivos de documentação. Para atualizar, envie novamente os arquivos alterados. Se existir um `index.php` de outro site, confira qual página inicial o servidor está usando antes de substituir qualquer arquivo.
+Extraia `deploy/sandra-barreto-site-hostgator-v1.0.2.zip` diretamente na pasta do domínio. Não envie `.git`, `scripts`, `components` ou arquivos de documentação. Para atualizar, envie novamente os arquivos alterados. Se existir um `index.php` de outro site, confira qual página inicial o servidor está usando antes de substituir qualquer arquivo.
 
 Os caminhos dos recursos são relativos, permitindo prévia em subpastas. Os metadados canônicos, Open Graph, JSON-LD, `robots.txt` e `sitemap.xml` usam o domínio de publicação confirmado: `https://www.sandrabarreto.com.br`. A navegação não precisa de regras de SPA no `.htaccess`.
 
@@ -80,6 +80,30 @@ py scripts/validate-site.py
 ```
 
 O verificador usa apenas a biblioteca padrão do Python e confere páginas, arquivos locais, âncoras, títulos, JSON-LD, tokens CSS e remoção da stack anterior. A publicação não depende do Python.
+
+## Imagens responsivas e medição móvel
+
+As fotos usam `<picture>` com AVIF e WebP em diferentes larguras, `srcset`, `sizes` e dimensões intrínsecas. Os JPGs originais permanecem como alternativa para navegadores sem suporte aos formatos modernos e como fontes para novas conversões. As imagens de capa e dos artigos têm carregamento prioritário; as imagens das seções inferiores continuam com carregamento adiado.
+
+Os arquivos gerados ficam em `assets/images/responsive/` e são incluídos automaticamente no pacote de publicação. Para regenerá-los, use esta ferramenta opcional de desenvolvimento:
+
+```powershell
+py -m pip install 'Pillow>=11.3'
+py scripts/optimize-images.py
+```
+
+O sincronizador de componentes também ajusta os caminhos de `srcset` conforme a profundidade da página. Após editar os componentes, execute a sincronização e `py scripts/validate-site.py`, que confere os arquivos de cada candidato e as dimensões declaradas.
+
+Para medir quatro páginas representativas com viewport de celular, cache desativado, rede limitada e CPU emulada, use Chrome instalado e Playwright:
+
+```powershell
+py -m pip install playwright
+py scripts/measure-mobile.py --output "$env:TEMP/sandra-mobile.json"
+```
+
+O comando inicia um servidor local temporário, realiza três navegações por página e grava os resultados em JSON. É possível escolher páginas com `--pages / /pages/moema.html` e alterar as repetições com `--runs 3`. Essas dependências são ferramentas de manutenção: não fazem parte do frontend nem são necessárias para abrir ou publicar o site.
+
+Veja os resultados e limites da comparação em [Desempenho móvel e melhorias de SEO](docs/desempenho-mobile.md). A medição local não substitui dados de usuários reais ou uma análise do domínio após a publicação.
 
 A migracao foi desenvolvida na branch `feature/migracao-html-css-js`, criada a partir de `develop`, e integrada a primeira release em `main`. Novos trabalhos seguem `feature/*` ou `fix/*` → `develop` → `main`.
 
@@ -96,4 +120,4 @@ Cada release deve manter a mesma versao nestes pontos:
 
 O desenvolvimento segue `feature/*` ou `fix/*` → `develop` → `main`. Valide a `develop` e atualize o changelog antes de integrar uma release em `main`. O gerador recebe a versao sem `v`, verifica o conteudo do ZIP e impede sobrescrever pacotes existentes. Gerar um pacote nao cria commit, tag nem publica o site.
 
-Consulte [deploy/README.md](deploy/README.md) para o fluxo de empacotamento e as instrucoes do primeiro deploy. A versao atual e `1.0.1`, com tag `v1.0.1` e pacote `deploy/sandra-barreto-site-hostgator-v1.0.1.zip`, corrigindo o dominio de publicacao. A primeira release `v1.0.0` permanece no historico. A publicacao na hospedagem e feita separadamente.
+Consulte [deploy/README.md](deploy/README.md) para o fluxo de empacotamento e as instrucoes de publicacao. A versao atual e `1.0.2`, com tag `v1.0.2` e pacote `deploy/sandra-barreto-site-hostgator-v1.0.2.zip`, incluindo imagens responsivas e melhorias de SEO local. As releases `v1.0.0` e `v1.0.1` permanecem no historico. A publicacao na hospedagem e feita separadamente.
