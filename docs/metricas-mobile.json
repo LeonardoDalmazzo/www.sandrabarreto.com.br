@@ -1,0 +1,519 @@
+{
+  "date": "2026-11-06",
+  "baseline_commit": "a176313e77e465c04c39e73c521e1abed93991b7",
+  "after_branch": "feature/seo-imagens-mobile",
+  "before": {
+    "conditions": {
+      "viewport": "390x844",
+      "dpr": 3,
+      "latency_ms": 150,
+      "download_mbps": 1.6,
+      "upload_mbps": 0.75,
+      "cpu_slowdown": 4,
+      "cache": "disabled; isolated context per navigation",
+      "reduced_motion": true,
+      "settle_after_load_ms": 1500,
+      "scope": "initial viewport; local HTTP server; no scroll or interactions",
+      "runs": 3,
+      "browser": "156.0.8078.80"
+    },
+    "pages": {
+      "/": {
+        "median": {
+          "fcp_ms": 1944,
+          "lcp_ms": 3412,
+          "cls": 0,
+          "resource_bytes": 628727,
+          "image_bytes": 211390
+        },
+        "runs": [
+          {
+            "status": 200,
+            "fcp_ms": 2124,
+            "lcp_ms": 3372,
+            "cls": 0,
+            "resource_bytes": 628727,
+            "image_bytes": 211390,
+            "images": [
+              {
+                "source": "/assets/images/hero.jpg",
+                "rendered_width": 390,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "status": 200,
+            "fcp_ms": 1944,
+            "lcp_ms": 3412,
+            "cls": 0,
+            "resource_bytes": 628727,
+            "image_bytes": 211390,
+            "images": [
+              {
+                "source": "/assets/images/hero.jpg",
+                "rendered_width": 390,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "status": 200,
+            "fcp_ms": 1932,
+            "lcp_ms": 3412,
+            "cls": 0,
+            "resource_bytes": 628727,
+            "image_bytes": 211390,
+            "images": [
+              {
+                "source": "/assets/images/hero.jpg",
+                "rendered_width": 390,
+                "loaded": true
+              }
+            ]
+          }
+        ]
+      },
+      "/pages/brooklin.html": {
+        "median": {
+          "fcp_ms": 1924,
+          "lcp_ms": 3376,
+          "cls": 0,
+          "resource_bytes": 628727,
+          "image_bytes": 211390
+        },
+        "runs": [
+          {
+            "status": 200,
+            "fcp_ms": 1924,
+            "lcp_ms": 3376,
+            "cls": 0,
+            "resource_bytes": 628727,
+            "image_bytes": 211390,
+            "images": [
+              {
+                "source": "/assets/images/hero.jpg",
+                "rendered_width": 390,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "status": 200,
+            "fcp_ms": 1972,
+            "lcp_ms": 3372,
+            "cls": 0,
+            "resource_bytes": 628727,
+            "image_bytes": 211390,
+            "images": [
+              {
+                "source": "/assets/images/hero.jpg",
+                "rendered_width": 390,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "status": 200,
+            "fcp_ms": 1924,
+            "lcp_ms": 3408,
+            "cls": 0,
+            "resource_bytes": 628727,
+            "image_bytes": 211390,
+            "images": [
+              {
+                "source": "/assets/images/hero.jpg",
+                "rendered_width": 390,
+                "loaded": true
+              }
+            ]
+          }
+        ]
+      },
+      "/pages/manicure.html": {
+        "median": {
+          "fcp_ms": 1772,
+          "lcp_ms": 3600,
+          "cls": 0,
+          "resource_bytes": 685482,
+          "image_bytes": 268145
+        },
+        "runs": [
+          {
+            "status": 200,
+            "fcp_ms": 1756,
+            "lcp_ms": 3608,
+            "cls": 0,
+            "resource_bytes": 685482,
+            "image_bytes": 268145,
+            "images": [
+              {
+                "source": "/assets/images/hero.jpg",
+                "rendered_width": 390,
+                "loaded": true
+              },
+              {
+                "source": "/assets/images/sobre-manicure.jpg",
+                "rendered_width": 342,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "status": 200,
+            "fcp_ms": 1772,
+            "lcp_ms": 3600,
+            "cls": 0,
+            "resource_bytes": 685482,
+            "image_bytes": 268145,
+            "images": [
+              {
+                "source": "/assets/images/hero.jpg",
+                "rendered_width": 390,
+                "loaded": true
+              },
+              {
+                "source": "/assets/images/sobre-manicure.jpg",
+                "rendered_width": 342,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "status": 200,
+            "fcp_ms": 1884,
+            "lcp_ms": 3552,
+            "cls": 0,
+            "resource_bytes": 685482,
+            "image_bytes": 268145,
+            "images": [
+              {
+                "source": "/assets/images/hero.jpg",
+                "rendered_width": 390,
+                "loaded": true
+              },
+              {
+                "source": "/assets/images/sobre-manicure.jpg",
+                "rendered_width": 342,
+                "loaded": true
+              }
+            ]
+          }
+        ]
+      },
+      "/pages/blog/post-1.html": {
+        "median": {
+          "fcp_ms": 1548,
+          "lcp_ms": 3660,
+          "cls": 0,
+          "resource_bytes": 656239,
+          "image_bytes": 238902
+        },
+        "runs": [
+          {
+            "status": 200,
+            "fcp_ms": 1576,
+            "lcp_ms": 3640,
+            "cls": 0,
+            "resource_bytes": 656239,
+            "image_bytes": 238902,
+            "images": [
+              {
+                "source": "/assets/images/blog-photo-1579684385127-1ef15d508118.jpg",
+                "rendered_width": 342,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "status": 200,
+            "fcp_ms": 1548,
+            "lcp_ms": 3668,
+            "cls": 0,
+            "resource_bytes": 656239,
+            "image_bytes": 238902,
+            "images": [
+              {
+                "source": "/assets/images/blog-photo-1579684385127-1ef15d508118.jpg",
+                "rendered_width": 342,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "status": 200,
+            "fcp_ms": 1540,
+            "lcp_ms": 3660,
+            "cls": 0,
+            "resource_bytes": 656239,
+            "image_bytes": 238902,
+            "images": [
+              {
+                "source": "/assets/images/blog-photo-1579684385127-1ef15d508118.jpg",
+                "rendered_width": 342,
+                "loaded": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "after": {
+    "conditions": {
+      "viewport": "390x844",
+      "dpr": 3,
+      "latency_ms": 150,
+      "download_mbps": 1.6,
+      "upload_mbps": 0.75,
+      "cpu_slowdown": 4,
+      "cache": "disabled; isolated context per navigation",
+      "reduced_motion": true,
+      "settle_after_load_ms": 1500,
+      "scope": "initial viewport; local HTTP server; no scroll or interactions",
+      "runs": 3,
+      "browser": "156.0.8078.80"
+    },
+    "pages": {
+      "/": {
+        "median": {
+          "fcp_ms": 2008,
+          "lcp_ms": 2080,
+          "cls": 0,
+          "resource_bytes": 488046,
+          "image_bytes": 70534
+        },
+        "runs": [
+          {
+            "status": 200,
+            "fcp_ms": 2156,
+            "lcp_ms": 2204,
+            "cls": 0,
+            "resource_bytes": 488046,
+            "image_bytes": 70534,
+            "images": [
+              {
+                "source": "/assets/images/responsive/hero-1200.avif",
+                "rendered_width": 390,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "status": 200,
+            "fcp_ms": 1968,
+            "lcp_ms": 2044,
+            "cls": 0,
+            "resource_bytes": 488046,
+            "image_bytes": 70534,
+            "images": [
+              {
+                "source": "/assets/images/responsive/hero-1200.avif",
+                "rendered_width": 390,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "status": 200,
+            "fcp_ms": 2008,
+            "lcp_ms": 2080,
+            "cls": 0,
+            "resource_bytes": 488046,
+            "image_bytes": 70534,
+            "images": [
+              {
+                "source": "/assets/images/responsive/hero-1200.avif",
+                "rendered_width": 390,
+                "loaded": true
+              }
+            ]
+          }
+        ]
+      },
+      "/pages/brooklin.html": {
+        "median": {
+          "fcp_ms": 1968,
+          "lcp_ms": 2048,
+          "cls": 0,
+          "resource_bytes": 488046,
+          "image_bytes": 70534
+        },
+        "runs": [
+          {
+            "status": 200,
+            "fcp_ms": 1968,
+            "lcp_ms": 2036,
+            "cls": 0,
+            "resource_bytes": 488046,
+            "image_bytes": 70534,
+            "images": [
+              {
+                "source": "/assets/images/responsive/hero-1200.avif",
+                "rendered_width": 390,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "status": 200,
+            "fcp_ms": 1980,
+            "lcp_ms": 2048,
+            "cls": 0,
+            "resource_bytes": 488046,
+            "image_bytes": 70534,
+            "images": [
+              {
+                "source": "/assets/images/responsive/hero-1200.avif",
+                "rendered_width": 390,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "status": 200,
+            "fcp_ms": 1960,
+            "lcp_ms": 2060,
+            "cls": 0,
+            "resource_bytes": 488046,
+            "image_bytes": 70534,
+            "images": [
+              {
+                "source": "/assets/images/responsive/hero-1200.avif",
+                "rendered_width": 390,
+                "loaded": true
+              }
+            ]
+          }
+        ]
+      },
+      "/pages/manicure.html": {
+        "median": {
+          "fcp_ms": 1816,
+          "lcp_ms": 1880,
+          "cls": 0,
+          "resource_bytes": 522231,
+          "image_bytes": 104719
+        },
+        "runs": [
+          {
+            "status": 200,
+            "fcp_ms": 1856,
+            "lcp_ms": 1908,
+            "cls": 0,
+            "resource_bytes": 522231,
+            "image_bytes": 104719,
+            "images": [
+              {
+                "source": "/assets/images/responsive/hero-1200.avif",
+                "rendered_width": 390,
+                "loaded": true
+              },
+              {
+                "source": "/assets/images/responsive/sobre-manicure-600.avif",
+                "rendered_width": 342,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "status": 200,
+            "fcp_ms": 1816,
+            "lcp_ms": 1880,
+            "cls": 0,
+            "resource_bytes": 522231,
+            "image_bytes": 104719,
+            "images": [
+              {
+                "source": "/assets/images/responsive/hero-1200.avif",
+                "rendered_width": 390,
+                "loaded": true
+              },
+              {
+                "source": "/assets/images/responsive/sobre-manicure-600.avif",
+                "rendered_width": 342,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "status": 200,
+            "fcp_ms": 1788,
+            "lcp_ms": 1848,
+            "cls": 0,
+            "resource_bytes": 522231,
+            "image_bytes": 104719,
+            "images": [
+              {
+                "source": "/assets/images/responsive/hero-1200.avif",
+                "rendered_width": 390,
+                "loaded": true
+              },
+              {
+                "source": "/assets/images/responsive/sobre-manicure-600.avif",
+                "rendered_width": 342,
+                "loaded": true
+              }
+            ]
+          }
+        ]
+      },
+      "/pages/blog/post-1.html": {
+        "median": {
+          "fcp_ms": 1628,
+          "lcp_ms": 1672,
+          "cls": 0,
+          "resource_bytes": 489923,
+          "image_bytes": 72411
+        },
+        "runs": [
+          {
+            "status": 200,
+            "fcp_ms": 1636,
+            "lcp_ms": 1676,
+            "cls": 0,
+            "resource_bytes": 489923,
+            "image_bytes": 72411,
+            "images": [
+              {
+                "source": "/assets/images/responsive/blog-photo-1579684385127-1ef15d508118-1200.avif",
+                "rendered_width": 342,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "status": 200,
+            "fcp_ms": 1628,
+            "lcp_ms": 1672,
+            "cls": 0,
+            "resource_bytes": 489923,
+            "image_bytes": 72411,
+            "images": [
+              {
+                "source": "/assets/images/responsive/blog-photo-1579684385127-1ef15d508118-1200.avif",
+                "rendered_width": 342,
+                "loaded": true
+              }
+            ]
+          },
+          {
+            "status": 200,
+            "fcp_ms": 1612,
+            "lcp_ms": 1656,
+            "cls": 0,
+            "resource_bytes": 489923,
+            "image_bytes": 72411,
+            "images": [
+              {
+                "source": "/assets/images/responsive/blog-photo-1579684385127-1ef15d508118-1200.avif",
+                "rendered_width": 342,
+                "loaded": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
