@@ -32,7 +32,23 @@ class Page(HTMLParser):
         if 'id' in attrs:
             if attrs['id'] in self.ids: self.errors.append('ID duplicado: ' + attrs['id'])
             self.ids.add(attrs['id'])
-        if tag == 'img' and not attrs.get('alt'): self.errors.append('Imagem sem texto alternativo')
+        if tag == 'img':
+            if not attrs.get('alt'): self.errors.append('Imagem sem texto alternativo')
+            for dimension in ('width', 'height'):
+                if not re.fullmatch(r'[1-9]\d*', attrs.get(dimension, '')):
+                    self.errors.append('Imagem sem dimensao valida: ' + dimension)
+        if tag in ('img', 'source') and 'srcset' in attrs:
+            widths = []
+            for candidate in attrs['srcset'].split(','):
+                parts = candidate.strip().split()
+                if len(parts) != 2 or not re.fullmatch(r'[1-9]\d*w', parts[1]):
+                    self.errors.append('Candidato srcset invalido: ' + candidate)
+                    continue
+                self.links.append(parts[0])
+                widths.append(int(parts[1][:-1]))
+            if widths != sorted(set(widths)):
+                self.errors.append('Larguras srcset devem ser unicas e crescentes')
+            if not attrs.get('sizes'): self.errors.append('Srcset sem sizes')
         if tag == 'script' and attrs.get('type') == 'application/ld+json': self.structured = ''
         for key in ('href', 'src'):
             if key in attrs: self.links.append(attrs[key])

@@ -15,6 +15,14 @@ foreach ($page in $pages) {
     foreach ($name in $components.Keys) {
         $source = [IO.File]::ReadAllText((Join-Path $projectRoot ('components/' + $components[$name])), [Text.Encoding]::UTF8)
         $source = [regex]::Replace($source, '(href|src)="(?!(?:https?:|mailto:|tel:|#|/))([^"]+)"', [System.Text.RegularExpressions.MatchEvaluator]{ param($match) $match.Groups[1].Value + '="' + $prefix + $match.Groups[2].Value + '"' })
+        $source = [regex]::Replace($source, 'srcset="([^"]+)"', [System.Text.RegularExpressions.MatchEvaluator]{
+            param($match)
+            $candidates = foreach ($candidate in ($match.Groups[1].Value -split ',\s*')) {
+                if ($candidate -match '^(?:[a-z]+:|/)') { $candidate }
+                else { $prefix + $candidate }
+            }
+            'srcset="' + ($candidates -join ', ') + '"'
+        })
         $pattern = '(?s)<!-- component:' + $name + ':start -->.*?<!-- component:' + $name + ':end -->'
         $replacement = "<!-- component:${name}:start -->`n$source`n<!-- component:${name}:end -->"
         $content = [regex]::Replace($content, $pattern, [System.Text.RegularExpressions.MatchEvaluator]{ param($match) $replacement })
