@@ -224,6 +224,8 @@
 .cookie-link:hover { color: var(--color-brand-dark); }
 .cookie-accept { background-color: var(--color-gray-900); color: var(--color-white); font-weight: 700; padding-top: var(--space-3); padding-bottom: var(--space-3); padding-left: var(--space-8); padding-right: var(--space-8); border-radius: var(--radius-full); transition-property: all; transition-duration: var(--duration-normal); transition-duration: 300ms; flex-shrink: 0; box-shadow: var(--shadow-lg); }
 .cookie-accept:hover { background-color: var(--color-gray-800); scale: 1.05; }
+.cookie-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); flex-shrink: 0; }
+.cookie-settings { text-align: left; font: inherit; cursor: pointer; }
 .legal-page { background-color: var(--color-white); padding-top: var(--space-16); padding-bottom: var(--space-16); }
 .space-after-large { margin-bottom: var(--space-8); }
 .back-link { color: var(--color-brand-primary); transition-property: color, background-color, border-color; transition-duration: var(--duration-normal); }
