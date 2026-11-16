@@ -1,22 +1,46 @@
-/* Mantém a preferência anterior, inclusive em navegadores com storage bloqueado. */
+/* Consentimento explícito para medição, inclusive com storage bloqueado. */
 (() => {
   'use strict';
   const banner = document.querySelector('[data-cookie-banner]');
   if (!banner) return;
-  let accepted = false;
-  try { accepted = localStorage.getItem('cookie_consent') === 'true'; } catch { /* A preferência vale apenas nesta página quando o armazenamento não está disponível. */ }
-  if (accepted) return;
-  banner.hidden = false;
-  document.body.classList.add('has-cookie-banner');
+  // O aviso antigo não citava publicidade. Solicitar uma nova escolha.
+  const storageKey = 'site_measurement_consent_v1';
+  let choice = null;
+  let returnFocus = null;
+  try { choice = localStorage.getItem(storageKey); } catch { /* Preferência apenas nesta página. */ }
+  let accepted = choice === 'accepted';
+  const notify = () => document.dispatchEvent(new CustomEvent('site:consent-changed', {
+    detail: { accepted }
+  }));
+  notify();
   const updateOffset = () => document.body.style.setProperty('--cookie-height', `${banner.offsetHeight}px`);
-  updateOffset();
   const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(updateOffset) : null;
-  observer?.observe(banner);
-  banner.querySelector('[data-cookie-accept]').addEventListener('click', () => {
-    try { localStorage.setItem('cookie_consent', 'true'); } catch { /* Não impede fechar o aviso. */ }
+  const show = () => {
+    banner.hidden = false;
+    document.body.classList.add('has-cookie-banner');
+    updateOffset();
+    observer?.observe(banner);
+  };
+  const choose = value => {
+    const revoking = accepted && !value;
+    accepted = value;
+    try { localStorage.setItem(storageKey, value ? 'accepted' : 'rejected'); } catch { /* Não impede fechar o aviso. */ }
+    notify();
     banner.hidden = true;
     document.body.classList.remove('has-cookie-banner');
     observer?.disconnect();
-    document.querySelector('.brand')?.focus({ preventScroll: true });
+    (returnFocus || document.querySelector('.brand'))?.focus({ preventScroll: true });
+    // Descarrega também os scripts externos já carregados nesta página.
+    if (revoking) window.location.reload();
+  };
+  banner.querySelector('[data-cookie-accept]').addEventListener('click', () => choose(true));
+  banner.querySelector('[data-cookie-reject]').addEventListener('click', () => choose(false));
+  document.querySelectorAll('[data-cookie-settings]').forEach(button => {
+    button.addEventListener('click', () => {
+      returnFocus = button;
+      show();
+      banner.querySelector('[data-cookie-reject]').focus({ preventScroll: true });
+    });
   });
+  if (choice !== 'accepted' && choice !== 'rejected') show();
 })();

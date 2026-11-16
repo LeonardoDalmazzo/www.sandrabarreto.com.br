@@ -6,6 +6,31 @@ Este projeto usa SemVer. Mudancas relevantes sao agrupadas por tipo de Conventio
 
 - Nenhuma mudanca adicional registrada.
 
+## v1.1.0 - 2026-11-16
+
+### Metadados
+
+- Estado: medicao de contatos do Google Ads preparada para publicacao na HostGator; validacao no Tag Assistant pendente apos o deploy.
+- Tag: `v1.1.0`.
+- Artefato: `deploy/sandra-barreto-site-hostgator-v1.1.0.zip`.
+
+### Funcionalidades (feat)
+
+- Integra a tag direta `AW-18578424521` nas 29 paginas, com a conversao `Click_whatsapp` enviada somente no clique em WhatsApp apos aceitar os cookies.
+- Adiciona aceitacao, recusa e revisao de preferencias pelo rodape, com persistencia da escolha e recarregamento ao revogar o consentimento.
+- Mantem a publicidade personalizada desativada e exclui cadastros de parceiros e cliques de telefone da conversao de WhatsApp.
+- Atualiza o aviso de cookies e a politica de privacidade para descrever a medicao implementada.
+
+### Testes e documentacao
+
+- Adiciona verificacao de consentimento, destino da conversao, disparo por clique, persistencia, revogacao, armazenamento bloqueado e layout em seis larguras no Chrome.
+- Documenta os identificadores confirmados, a instalacao direta, os limites da medicao e o roteiro de validacao apos a publicacao.
+
+### Empacotamento (build)
+
+- Gera o pacote v1.1.0 com os 127 arquivos publicaveis e preserva os pacotes das releases anteriores.
+- Atualiza as instrucoes de deploy e versionamento para a nova release.
+
 ## v1.0.2 - 2026-11-06
 
 ### Metadados
