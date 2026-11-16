@@ -48,15 +48,17 @@ Edite textos, preços, imagens e metadados diretamente nos arquivos HTML. Para s
 - Menu responsivo com teclado, Escape e estado acessível.
 - Perguntas frequentes com `details` e `summary`, funcionando sem JavaScript.
 - Seis avaliações, setas, indicadores, pausa e respeito à preferência de movimento reduzido.
-- Consentimento compatível com a chave `cookie_consent` da versão anterior.
+- Consentimento explícito para medição de anúncios, com aceitação, recusa e preferências no rodapé. Uma nova escolha é solicitada a quem usou o aviso antigo.
 - Links antigos como `#manicure`, `#moema` e `#post-5` encaminham para as novas páginas.
 - Cadastro de parceiros prepara uma mensagem para o WhatsApp. O visitante confirma o envio lá. **Não existe recebimento automático, banco de cadastros ou painel administrativo.**
 
-O conteúdo comercial, valores e textos legais foram preservados. Os horários do JSON-LD foram alinhados aos horários já exibidos no contato. A página de manicure teve o endereço fictício do JSON-LD corrigido para o domínio presente no projeto.
+O conteúdo comercial e os valores foram preservados. A política de privacidade descreve a medição de contatos e as preferências de cookies. Os horários do JSON-LD foram alinhados aos horários já exibidos no contato. A página de manicure teve o endereço fictício do JSON-LD corrigido para o domínio presente no projeto.
 
 As imagens acessíveis foram copiadas dos endereços originais. Duas imagens do blog retornavam HTTP 404 (`photo-1519014816548-bf5fe059e98b` e `photo-1616394584738-fc6e612e71c9`); nesses dois artigos foi reutilizada temporariamente `sobre-podologia.jpg`. As imagens de demonstração já existentes, os números de avaliações, preços e textos continuam sendo o conteúdo do projeto, sem integração com Google ou Instagram. Substitua as fotos provisórias pelas fotos definitivas quando disponíveis.
 
 ## Publicar na HostGator
+
+A tag direta do Google Ads `AW-18578424521` e a conversão `Click_whatsapp` estão documentadas em [Google Ads e medição](docs/google-ads.md). A tag externa só carrega após aceitar os cookies. O site não carrega o contêiner GTM anteriormente informado; os arquivos ainda precisam ser publicados na hospedagem e a medição validada no Tag Assistant.
 
 1. Faça backup do site que estiver na pasta do domínio.
 2. Envie **`index.html`, `pages/`, `assets/`, `robots.txt` e `sitemap.xml`** para `public_html` (domínio principal) ou para a pasta vinculada ao domínio adicional.
@@ -66,10 +68,10 @@ As imagens acessíveis foram copiadas dos endereços originais. Duas imagens do 
 Para gerar um ZIP contendo somente os arquivos publicáveis:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/gerar-deploy.ps1 -Versao 1.0.2
+powershell -ExecutionPolicy Bypass -File scripts/gerar-deploy.ps1 -Versao 1.1.0
 ```
 
-Extraia `deploy/sandra-barreto-site-hostgator-v1.0.2.zip` diretamente na pasta do domínio. Não envie `.git`, `scripts`, `components` ou arquivos de documentação. Para atualizar, envie novamente os arquivos alterados. Se existir um `index.php` de outro site, confira qual página inicial o servidor está usando antes de substituir qualquer arquivo.
+Extraia `deploy/sandra-barreto-site-hostgator-v1.1.0.zip` diretamente na pasta do domínio. Não envie `.git`, `scripts`, `components` ou arquivos de documentação. Para atualizar, envie novamente os arquivos alterados. Se existir um `index.php` de outro site, confira qual página inicial o servidor está usando antes de substituir qualquer arquivo.
 
 Os caminhos dos recursos são relativos, permitindo prévia em subpastas. Os metadados canônicos, Open Graph, JSON-LD, `robots.txt` e `sitemap.xml` usam o domínio de publicação confirmado: `https://www.sandrabarreto.com.br`. A navegação não precisa de regras de SPA no `.htaccess`.
 
@@ -80,6 +82,8 @@ py scripts/validate-site.py
 ```
 
 O verificador usa apenas a biblioteca padrão do Python e confere páginas, arquivos locais, âncoras, títulos, JSON-LD, tokens CSS e remoção da stack anterior. A publicação não depende do Python.
+
+Para validar o consentimento e a conversão do Google Ads no Chrome local, use `py scripts/validate-tracking.py`. A ferramenta requer Playwright e Chrome, intercepta as solicitações externas e não envia conversões ao Google. O teste no Tag Assistant deve ser feito após publicar o site.
 
 ## Imagens responsivas e medição móvel
 
@@ -120,4 +124,4 @@ Cada release deve manter a mesma versao nestes pontos:
 
 O desenvolvimento segue `feature/*` ou `fix/*` → `develop` → `main`. Valide a `develop` e atualize o changelog antes de integrar uma release em `main`. O gerador recebe a versao sem `v`, verifica o conteudo do ZIP e impede sobrescrever pacotes existentes. Gerar um pacote nao cria commit, tag nem publica o site.
 
-Consulte [deploy/README.md](deploy/README.md) para o fluxo de empacotamento e as instrucoes de publicacao. A versao atual e `1.0.2`, com tag `v1.0.2` e pacote `deploy/sandra-barreto-site-hostgator-v1.0.2.zip`, incluindo imagens responsivas e melhorias de SEO local. As releases `v1.0.0` e `v1.0.1` permanecem no historico. A publicacao na hospedagem e feita separadamente.
+Consulte [deploy/README.md](deploy/README.md) para o fluxo de empacotamento e as instrucoes de publicacao. A versao atual e `1.1.0`, com tag `v1.1.0` e pacote `deploy/sandra-barreto-site-hostgator-v1.1.0.zip`, incluindo medicao de contatos do Google Ads e preferencias de cookies. As releases `v1.0.0`, `v1.0.1` e `v1.0.2` permanecem no historico. A publicacao na hospedagem e feita separadamente.
