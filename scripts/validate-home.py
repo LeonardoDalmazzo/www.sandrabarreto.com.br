@@ -1,5 +1,6 @@
 """Testa a home em Chrome ou WebKit, sem enviar mensagens ou navegar para serviços externos."""
 import argparse
+import json
 from contextlib import closing
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -61,6 +62,36 @@ def check_motion(page):
     assert paths.evaluate_all("paths => paths.every(path => !path.getAnimations().length)")
 
 
+def check_services(page):
+    prices = {
+        'Podologia': 140, 'Unha encravada': 200, 'Podologia com hidratação': 150,
+        'Podologia com esmaltação': 160, 'Manicure': 50,
+        'Tratamento de Micoses e Onicomicose': None,
+        'Verruga Plantar (Olho de Peixe / HPV)': None,
+        'Órtese Ungueal (Correção)': None,
+        'Cuidado para Pés Diabéticos': None,
+        'Reflexologia Podal': None,
+    }
+    business = json.loads(page.locator('script[type="application/ld+json"]').text_content())
+    offers = business['hasOfferCatalog']['itemListElement']
+    assert len(offers) == len(prices)
+    assert {item['itemOffered']['name']: item.get('price') for item in offers} == prices
+
+    rows = page.locator('#servicos .price-row')
+    expect(rows).to_have_count(len(prices))
+    for row, (name, price) in zip(rows.all(), prices.items()):
+        label = row.locator('summary > span').first
+        assert label.inner_text().splitlines()[0].strip() == name, name
+        expect(row.locator('.price')).to_have_text('Consultar' if price is None else f'R$ {price}')
+        link = row.locator('a[data-quote]' if price is None else 'a[data-booking]')
+        expect(link).to_have_attribute('href', 'https://wa.me/5511952851860')
+    rows.first.locator('summary').click()
+    expect(rows.first.locator('[data-booking]')).to_be_visible()
+    rows.last.locator('summary').press('Enter')
+    expect(page.locator('.price-row[open]')).to_have_count(1)
+    expect(rows.last.locator('[data-quote]')).to_be_visible()
+
+
 def check_layout(page):
     page.evaluate("document.fonts.ready")
     for width in (320, 375, 390, 560, 736, 768, 960, 1024, 1280, 1440, 1920, 3840):
@@ -76,16 +107,13 @@ def check_layout(page):
     toggle = page.locator('[data-menu-toggle]')
     toggle.press('Enter')
     expect(page.locator('#mobile-navigation a').first).to_be_focused()
+    expect(page.locator('.main-menu a[href="#sobre"]')).to_have_text('Sobre')
     page.keyboard.press('Escape')
     expect(toggle).to_be_focused()
     expect(toggle).to_have_attribute('aria-expanded', 'false')
     page.locator('.hero-actions a[href="#servicos"]').click()
     expect(page.locator('.main-menu [aria-current]')).to_have_attribute('href', '#servicos')
-    assert page.locator('.price-row').count() == 5
-    page.locator('.price-row summary').first.click()
-    page.locator('.price-row summary').last.press('Enter')
-    expect(page.locator('.price-row[open]')).to_have_count(1)
-    expect(page.locator('.price-row[open] [data-booking]')).to_be_visible()
+    check_services(page)
     page.locator('[data-scroll-top]').click()
     expect(page.locator('.brand').first).to_be_focused()
     page.wait_for_function('scrollY === 0')
