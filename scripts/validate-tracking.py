@@ -23,6 +23,7 @@ ADS_DESTINATION = f'{ADS_ID}/TDHQCOPNv7kdEMmF8ZpF'
 GA4_ID = 'G-KE6TEXY684'
 GOOGLE_LIBRARY = f'https://www.googletagmanager.com/gtag/js?id={ADS_ID}'
 PREFERENCE_KEY = 'site_measurement_consent_v1'
+REGIONAL_PAGE = '/pages/brooklin.html'
 PARTNER_PAGE = '/pages/profissionais.html'
 FORM_VALUES = {
     'name': 'Nome Ficticio de Teste',
@@ -136,7 +137,7 @@ def open_whatsapp(context, control):
 def verify_whatsapp_click(context, control, placement):
     page = control.page
     before = len(measured_events(page))
-    open_whatsapp(context, control)
+    destination = open_whatsapp(context, control)
     events = measured_events(page)[before:]
     assert len(events) == 2, events
     assert [event[1] for event in events if event[0] == 'conversion'] == [
@@ -147,6 +148,69 @@ def verify_whatsapp_click(context, control, placement):
         'contact_method': 'whatsapp',
         'contact_placement': placement,
     }], events
+    return destination
+
+
+def home_floating_button(page):
+    page.locator('#servicos').evaluate("section => section.scrollIntoView({behavior: 'instant'})")
+    button = page.locator('.whatsapp-float')
+    button.wait_for(state='visible')
+    return button
+
+
+def verify_home_contacts(context, home):
+    # A mensagem só acompanha a navegação, fora dos links que a tag pode ler.
+    links = home.locator('a[href^="https://wa.me/"]')
+    assert links.evaluate_all("links => links.every(link => !link.search)")
+    for control, placement in (
+        (home_floating_button(home).locator('i'), 'floating'),
+        (home.locator('header .button-header'), 'header'),
+        (home.locator('.hero .button-hero'), 'hero'),
+        (home.locator('#servicos .button-cta'), 'services'),
+        (home.locator('#contato .button-contact'), 'contact'),
+    ):
+        destination = verify_whatsapp_click(context, control, placement)
+        assert destination.path == '/5511952851860'
+        assert parse_qs(destination.query).get('text'), placement
+    assert links.evaluate_all("links => links.every(link => !link.search)")
+
+    before_phone = len(measured_events(home))
+    phone = home.locator('a[href^="tel:"]').first
+    phone.evaluate("""link => link.addEventListener('click', event => event.preventDefault(),
+                                                    {once: true})""")
+    phone.click()
+    assert measured_events(home)[before_phone:] == [['contact_click', {
+        'send_to': GA4_ID,
+        'contact_method': 'phone',
+        'contact_placement': 'content',
+    }]]
+
+    home.set_viewport_size({'width': 390, 'height': 844})
+    before_menu = measured_events(home)
+    home.locator('[data-menu-toggle]').click()
+    menu = home.locator('#mobile-navigation')
+    menu.locator('a[href="#servicos"]').click()
+    menu.wait_for(state='hidden')
+    assert measured_events(home) == before_menu
+    verify_whatsapp_click(context, home.locator('header .button-header'), 'header')
+
+
+def verify_regional_contacts(context, page):
+    for selector, placement in (
+        ('.whatsapp-float i', 'floating'),
+        ('header .button-header', 'header'),
+        ('.footer-phone', 'footer'),
+        ('#contato .button-contact[href^="https://wa.me/"]', 'contact'),
+        ('#servicos .button-cta', 'services'),
+        ('#valores .button-cta', 'pricing'),
+        ('.button-hero', 'hero'),
+    ):
+        verify_whatsapp_click(context, page.locator(selector).first, placement)
+
+    page.set_viewport_size({'width': 390, 'height': 844})
+    page.locator('[data-menu-toggle]').click()
+    verify_whatsapp_click(context, page.locator('#mobile-navigation .button-header'), 'header')
+    assert page.locator('#mobile-navigation').is_hidden()
 
 
 def verify_tracking(browser, base):
@@ -158,7 +222,7 @@ def verify_tracking(browser, base):
         defaults = [command[2] for command in commands(home) if command[:2] == ['consent', 'default']]
         assert len(defaults) == 1
         assert_consent(defaults[0], 'denied')
-        open_whatsapp(context, home.locator('.whatsapp-float'))
+        open_whatsapp(context, home_floating_button(home))
         assert_no_measurement(home)
         assert libraries == []
 
@@ -168,7 +232,7 @@ def verify_tracking(browser, base):
         home.locator('[data-cookie-reject]').click()
         home.reload()
         assert home.locator('[data-cookie-banner]').is_hidden()
-        open_whatsapp(context, home.locator('.whatsapp-float'))
+        open_whatsapp(context, home_floating_button(home))
         assert_no_measurement(home)
         assert libraries == []
 
@@ -183,41 +247,17 @@ def verify_tracking(browser, base):
         assert_tag_ready(home)
         assert libraries == [GOOGLE_LIBRARY]
 
-        for selector, placement in (
-            ('.whatsapp-float i', 'floating'),
-            ('header .button-header', 'header'),
-            ('.footer-phone', 'footer'),
-            ('#contato .button-contact[href^="https://wa.me/"]', 'contact'),
-            ('#servicos .button-cta', 'services'),
-            ('#valores .button-cta', 'pricing'),
-            ('.button-hero', 'hero'),
-        ):
-            verify_whatsapp_click(context, home.locator(selector).first, placement)
+        verify_home_contacts(context, home)
+        regional = context.new_page()
+        regional.goto(base + REGIONAL_PAGE)
+        assert_tag_ready(regional)
+        assert_no_measurement(regional)
+        verify_regional_contacts(context, regional)
 
-        before_phone = len(measured_events(home))
-        home.evaluate("""() => {
-          const link = document.createElement('a');
-          link.href = 'tel:+12025550100';
-          window.addEventListener('click', event => event.preventDefault(), {once: true});
-          document.body.append(link);
-          link.click();
-          link.remove();
-        }""")
-        assert measured_events(home)[before_phone:] == [['contact_click', {
-            'send_to': GA4_ID,
-            'contact_method': 'phone',
-            'contact_placement': 'content',
-        }]]
-
-        home.set_viewport_size({'width': 390, 'height': 844})
-        home.locator('[data-menu-toggle]').click()
-        verify_whatsapp_click(context, home.locator('#mobile-navigation .button-header'), 'header')
-        assert home.locator('#mobile-navigation').is_hidden()
-
-        home.goto(base + '/pages/manicure.html')
-        assert_tag_ready(home)
-        assert libraries == [GOOGLE_LIBRARY, GOOGLE_LIBRARY]
-        assert_no_measurement(home)
+        regional.goto(base + '/pages/manicure.html')
+        assert_tag_ready(regional)
+        assert libraries == [GOOGLE_LIBRARY] * 3
+        assert_no_measurement(regional)
         assert not errors, errors
 
 
@@ -246,7 +286,7 @@ def verify_consent_sync(browser, base):
         for page, previous_updates in zip((first, second), before):
             assert_revocation_reached_tag(page, previous_updates)
             assert page.locator('[data-cookie-banner]').is_hidden()
-            open_whatsapp(context, page.locator('.whatsapp-float'))
+            open_whatsapp(context, home_floating_button(page))
             assert_no_measurement(page)
         assert libraries == [GOOGLE_LIBRARY, GOOGLE_LIBRARY]
         assert not errors, errors
@@ -271,7 +311,7 @@ def verify_preference_refresh(browser, base):
             page.evaluate("(key) => localStorage.setItem(key, 'rejected')", PREFERENCE_KEY)
             page.evaluate(resume)
             assert_revocation_reached_tag(page, previous)
-            open_whatsapp(context, page.locator('.whatsapp-float'))
+            open_whatsapp(context, home_floating_button(page))
             assert_no_measurement(page)
         assert not errors, errors
 
@@ -304,7 +344,7 @@ def verify_consent_purposes(browser, base):
                 'ad_personalization': 'denied',
             }
             assert_no_measurement(page)
-            open_whatsapp(context, page.locator('.whatsapp-float'))
+            open_whatsapp(context, home_floating_button(page))
             assert measured_events(page) == expected, measured_events(page)
             page.close()
         assert not errors, errors
@@ -395,7 +435,7 @@ def verify_storage_and_layout(browser, base):
         page.locator('[data-cookie-accept]').click()
         assert_tag_ready(page)
         assert page.locator('[data-cookie-banner]').is_hidden()
-        verify_whatsapp_click(context, page.locator('.whatsapp-float'), 'floating')
+        verify_whatsapp_click(context, home_floating_button(page), 'floating')
         assert not errors, errors
 
 
@@ -408,7 +448,7 @@ def verify_attribution_before_consent(browser, base):
         page.wait_for_url(base + '/pages/manicure.html' + query)
         assert page.evaluate('Object.keys(localStorage)') == []
         assert libraries == []
-        page.goto(base + '/' + query)
+        page.goto(base + REGIONAL_PAGE + query)
         page.locator('[data-cookie-reject]').click()
         page.locator('header a[href$="manicure.html"]').first.click()
         page.wait_for_url(base + '/pages/manicure.html')
@@ -438,7 +478,7 @@ def verify_revocation_without_storage_write(browser, base):
         assert_revocation_reached_tag(page, previous)
         assert page.evaluate('window.testStorageWriteBlocked === true')
         assert page.evaluate('key => localStorage.getItem(key)', PREFERENCE_KEY) == 'accepted'
-        open_whatsapp(context, page.locator('.whatsapp-float'))
+        open_whatsapp(context, home_floating_button(page))
         assert_no_measurement(page)
         assert libraries == [GOOGLE_LIBRARY]
         assert not errors, errors
