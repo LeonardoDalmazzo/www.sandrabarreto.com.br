@@ -60,6 +60,7 @@
   --header-height: 4.65rem;
   --layer-header: 10;
   --layer-tools: 5;
+  --layer-consent: 15;
   --ease-out: cubic-bezier(.2, .74, .2, 1);
   --transition: .32s var(--ease-out);
 }
