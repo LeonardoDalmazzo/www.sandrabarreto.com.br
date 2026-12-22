@@ -19,8 +19,11 @@
   mask-image: linear-gradient(transparent, black 18%);
 }
 
-/* Os dois traços percorrem o mesmo gesto em tempos ligeiramente diferentes. */
+/* No recorte móvel, os primeiros 26 de 100 pontos da curva ficam fora da tela. */
 .step-trails {
+  --trail-entry: 26px;
+  --trail-length: 60px;
+  --trail-width: 3px;
   position: absolute;
   inset: 0 0 0 auto;
   height: 100%;
@@ -31,15 +34,15 @@
 }
 
 .step-trails path {
-  vector-effect: non-scaling-stroke;
-  stroke-width: 1.65;
+  --dash: var(--trail-length);
+  stroke-width: var(--trail-width);
   opacity: .9;
 }
 
 .step-trails path + path {
-  stroke-width: 1;
+  --dash: calc(var(--trail-length) - 5px);
+  stroke-width: calc(var(--trail-width) * .6);
   stroke-opacity: .5;
-  animation-delay: .34s;
 }
 
 .hero-content { padding-block: clamp(2.6rem, 9vw, 4rem) min(70vw, 25rem); }
@@ -120,7 +123,12 @@
     mask-image: linear-gradient(95deg, transparent, rgb(0 0 0 / 23%) 27%, black 57%);
   }
 
-  .step-trails { width: 100%; }
+  .step-trails {
+    --trail-entry: 1px;
+    --trail-length: 84px;
+    --trail-width: 2.25px;
+    width: 100%;
+  }
   .hero-lead { font-size: 1rem; max-width: 19em; margin-block: 1.35rem; }
   .hero-actions { flex-direction: column; align-items: start; gap: 0; }
   .hero-actions .button { font-size: .865rem; padding-inline: .9rem; min-height: 3.1rem; }
@@ -152,12 +160,14 @@
 }
 
 @media (min-width: 66rem) {
+  .step-trails { --trail-width: 1.65px; }
   .hero-media img { object-position: 52% center; }
   .hero-actions { gap: var(--s4); }
   .hero-actions .button { font-size: 1rem; padding-inline: 1.6rem; min-height: 3.45rem; }
 }
 
 @media (min-width: 100rem) {
+  .step-trails { --trail-width: 1.35px; }
   .hero-media img { object-position: center 87%; }
 }
 
@@ -168,17 +178,16 @@
   .hero-actions { animation-delay: .18s; }
 
   .step-trails path {
-    stroke-dasharray: 100 101;
+    /* O intervalo cobre o pathLength inteiro para nunca repetir o traço na ponta oposta. */
+    stroke-dasharray: var(--dash) 100px;
     animation: draw-step 7.2s linear infinite both;
   }
 
   .hero[data-paused] .step-trails path { animation-play-state: paused; }
 
   @keyframes draw-step {
-    0% { opacity: 0; stroke-dashoffset: 100; animation-timing-function: cubic-bezier(.35, 0, .23, 1); }
-    13% { opacity: .9; }
-    57%, 64% { stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-    68% { opacity: .9; }
-    94%, 100% { opacity: 0; stroke-dashoffset: -101; }
+    from { opacity: 0; stroke-dashoffset: calc(var(--dash) - var(--trail-entry)); }
+    9%, 91% { opacity: .9; }
+    to { opacity: 0; stroke-dashoffset: -100px; }
   }
 }

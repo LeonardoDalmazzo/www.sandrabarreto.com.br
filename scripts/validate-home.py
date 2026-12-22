@@ -23,22 +23,40 @@ def check_motion(page):
     expect(paths).to_have_count(2)
     page.emulate_media(reduced_motion='no-preference')
     page.wait_for_function("document.querySelector('.step-trails path').getAnimations().length > 0")
-    for path in paths.all():
-        samples = path.evaluate("""path => {
-            const [animation] = path.getAnimations();
-            const {duration, delay, iterations} = animation.effect.getTiming();
-            animation.pause();
-            const frames = [0, .3, .6, .85, .99, 1.3].map(step => {
-                animation.currentTime = delay + duration * step;
-                const style = getComputedStyle(path);
-                return [Number(style.opacity), parseFloat(style.strokeDashoffset)];
-            });
-            animation.play();
-            return iterations === Infinity ? frames : [];
-        }""")
-        start, drawing, drawn, fading, end, next_cycle = samples
-        assert start[0] == end[0] == 0 and drawing == next_cycle, samples
-        assert 0 < fading[0] < drawn[0] and drawing[1] > drawn[1] > fading[1], samples
+    for width, height in ((1902, 909), (390, 844), (3840, 2160)):
+        page.set_viewport_size({'width': width, 'height': height})
+        for path in paths.all():
+            # Verifica a pintura do SVG já redimensionado, inclusive após o reinício.
+            frames = path.evaluate("""path => {
+                const [animation] = path.getAnimations();
+                const {duration, iterations} = animation.effect.getTiming();
+                if (iterations !== Infinity) return [];
+                animation.pause();
+                const length = path.getTotalLength();
+                const point = fraction => path.getPointAtLength(length * fraction);
+                const entry = point(innerWidth < 736 ? .32 : .06);
+                const exit = point(.94);
+                return Array.from({length: 111}, (_, index) => {
+                    animation.currentTime = duration * index / 100;
+                    const style = getComputedStyle(path);
+                    return {
+                        offset: parseFloat(style.strokeDashoffset),
+                        opacity: Number(style.opacity),
+                        entry: path.isPointInStroke(entry),
+                        exit: path.isPointInStroke(exit)
+                    };
+                });
+            }""")
+            assert len(frames) == 111
+            assert frames[10]['entry'] and frames[90]['exit'], width
+            assert not any(frame['exit'] for frame in frames[:40] + frames[100:]), width
+            assert not any(frame['entry'] for frame in frames[60:100]), width
+            assert frames[0]['opacity'] == frames[100]['opacity'] == 0
+            assert 0 < frames[5]['opacity'] < frames[50]['opacity']
+            assert 0 < frames[95]['opacity'] < frames[50]['opacity']
+            steps = [frames[i]['offset'] - frames[i + 1]['offset'] for i in range(99)]
+            assert min(steps) > 0 and max(steps) - min(steps) < .01, (width, min(steps), max(steps))
+            assert frames[10] == frames[110], width
     page.emulate_media(reduced_motion='reduce')
     assert paths.evaluate_all("paths => paths.every(path => !path.getAnimations().length)")
 
@@ -53,6 +71,8 @@ def check_layout(page):
         assert page.locator('[data-menu-toggle]').is_visible() == (width < 1024), width
 
     page.set_viewport_size({'width': 390, 'height': 844})
+    # Aguarda o evento de mudança do breakpoint antes de abrir o menu.
+    page.evaluate("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
     toggle = page.locator('[data-menu-toggle]')
     toggle.press('Enter')
     expect(page.locator('#mobile-navigation a').first).to_be_focused()
