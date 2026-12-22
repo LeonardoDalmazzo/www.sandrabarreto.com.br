@@ -9,13 +9,13 @@ Pacotes de publicacao na HostGator, com versoes SemVer `MAJOR.MINOR.PATCH`.
 ## Gerar pacote
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/gerar-deploy.ps1 -Versao 1.1.0
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/gerar-deploy.ps1 -Versao 1.2.0
 ```
 
-Saida: `deploy/sandra-barreto-site-hostgator-v1.1.0.zip`.
+O exemplo prepara `deploy/sandra-barreto-site-hostgator-v1.2.0.zip` para a próxima versão.
 O script valida a versao e todos os arquivos publicaveis no ZIP, e recusa sobrescrever pacotes existentes. O comando antigo `scripts/package-hostgator.ps1` tambem aceita `-Versao` e encaminha para o novo gerador.
 
-Extraia o ZIP diretamente na pasta do dominio: `index.html`, `pages/`, `assets/`, `robots.txt` e `sitemap.xml` ficam na raiz da publicacao. Faca backup antes de atualizar e confira paginas e contatos em HTTPS depois da publicacao.
+Na próxima versão, extraia o ZIP diretamente na pasta do domínio, com `index.html`, `pages/`, `assets/`, `api/`, `robots.txt` e `sitemap.xml` na raiz. Confira PHP 8.2+, `mail()` e o destinatário `SANDRA_CONTACT_TO` conforme o [guia de contato](../docs/contato.md). Faça backup antes da atualização e confira páginas e contatos em HTTPS depois da publicação.
 
 ## Fechar release
 

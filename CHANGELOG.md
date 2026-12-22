@@ -2,9 +2,13 @@
 
 Este projeto usa SemVer. Mudancas relevantes sao agrupadas por tipo de Conventional Commit, da versao mais recente para a mais antiga.
 
-## Nao publicado
+## Não publicado — previsão v1.2.0
 
-- Nenhuma mudanca adicional registrada.
+- Reconstrói a página inicial com fotos e tipografia locais, preços expansíveis, horários de terça a sábado e acesso ao WhatsApp no cabeçalho e em cada serviço.
+- Anima as duas curvas da capa em ciclos contínuos, com pausa fora da tela e versão estática para movimento reduzido.
+- Oferece contato alternativo por e-mail em PHP com validação, limite de tentativas e bloqueio de duplicatas. A hospedagem precisa configurar o destinatário.
+- Preserva os acessos às páginas internas e incorpora os ajustes de consentimento, medição e retorno ao topo.
+- Inclui testes da home e do contato. O gerador de pacotes da HostGator passa a incluir a pasta `api/`.
 
 ## v1.1.0 - 2026-11-16
 
