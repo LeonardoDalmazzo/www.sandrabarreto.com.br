@@ -23,21 +23,28 @@
       finish();
     }, { timeout: 10000, maximumAge: 60000 });
   });
-  form.addEventListener('submit', event => {
-    event.preventDefault();
+  const retry = document.createElement('button');
+  retry.type = 'button';
+  retry.className = 'back-link';
+  retry.dataset.professionalRetry = '';
+  retry.textContent = 'Abrir mensagem no WhatsApp';
+
+  const openWhatsApp = () => {
     if (!form.reportValidity()) return;
     const values = new FormData(form);
     const message = ['Olá! Gostaria de me cadastrar para uma parceria profissional.', '', `Nome: ${values.get('name')}`, `E-mail: ${values.get('email')}`, `Telefone: ${values.get('phone')}`, `Certificação/Conselho: ${values.get('license')}`, `Endereço: ${values.get('address') || 'Não informado'}`].join('\n');
     const url = new URL('https://wa.me/5511952851860');
     url.searchParams.set('text', message);
-    // Um link explícito também permite tentar novamente se o navegador bloquear a janela.
-    const link = document.createElement('a');
-    link.href = url.href;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.className = 'back-link';
-    link.textContent = 'Abrir mensagem no WhatsApp';
-    status.replaceChildren(document.createTextNode('Confira a mensagem e confirme o envio no WhatsApp. '), link);
-    link.click();
+    // Abre o WhatsApp diretamente e mantém a URL da mensagem fora do DOM.
+    window.open(url.href, '_blank', 'noopener,noreferrer');
+    if (!retry.isConnected) {
+      status.replaceChildren(document.createTextNode('Confira a mensagem e confirme o envio no WhatsApp. '), retry);
+    }
+  };
+
+  retry.addEventListener('click', openWhatsApp);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    openWhatsApp();
   });
 })();
