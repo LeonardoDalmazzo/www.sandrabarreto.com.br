@@ -52,8 +52,9 @@
 .footer-link-rating { justify-content: center; }
 .footer-legal { gap: var(--space-2); }
 .social-link { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
-.whatsapp-float { z-index: 40; }
+.whatsapp-float { z-index: var(--z-floating-actions); }
 body.has-cookie-banner .whatsapp-float { bottom: calc(var(--cookie-height, 200px) + var(--space-4)); }
+body.has-cookie-banner .scroll-top { bottom: calc(var(--cookie-height, 200px) + var(--space-4) + var(--space-16) + var(--space-3)); }
 .cookie-banner { max-height: 70dvh; overflow-y: auto; }
 .cookie-inner { gap: var(--space-4); }
 .cookie-copy { min-width: 0; }

@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $encoding = New-Object System.Text.UTF8Encoding($false)
 $pages = @(Get-Item -LiteralPath (Join-Path $projectRoot 'index.html')) + @(Get-ChildItem -LiteralPath (Join-Path $projectRoot 'pages') -Filter '*.html' -Recurse)
-$components = @{ header = 'header.html'; footer = 'footer.html'; cookies = 'cookieconsentbanner.html'; whatsapp = 'whatsappbutton.html' }
+$components = @{ header = 'header.html'; footer = 'footer.html'; cookies = 'cookieconsentbanner.html'; whatsapp = 'whatsappbutton.html'; scrolltop = 'scrolltotop.html' }
 foreach ($name in @('services', 'about', 'locations', 'pricing', 'testimonials', 'instagram', 'blog', 'faq', 'contact')) {
     $components[$name] = "$name.html"
 }
