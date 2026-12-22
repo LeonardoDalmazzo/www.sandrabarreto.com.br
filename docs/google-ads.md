@@ -8,6 +8,8 @@
 | Nome da conversão | `Click_whatsapp` |
 | ID da tag / destino Ads | `AW-18578424521` |
 | ID numérico para eventual configuração no GTM | `18578424521` |
+| Destino GA4 | `G-KE6TEXY684` |
+| ID associado na Google Tag | `GTM-TDWJSW67` |
 | Rótulo da conversão | `TDHQCOPNv7kdEMmF8ZpF` |
 | Destino completo do evento | `AW-18578424521/TDHQCOPNv7kdEMmF8ZpF` |
 | Categoria mostrada no Ads | Contatos |
@@ -19,9 +21,7 @@ Os identificadores foram extraídos do snippet enviado pelo responsável. O cód
 
 ## Instalação implementada
 
-`assets/js/tracking.js`, incluído nas 29 páginas antes de `consent.js`, carrega diretamente a biblioteca oficial `gtag.js` com o destino `AW-18578424521`. O contêiner `GTM-TDWJSW67`, inicialmente informado, não é carregado por esta versão do site.
-
-O painel do GTM aberto na sessão não apresentou contas ou contêineres acessíveis. A instalação direta permite configurar o site com os identificadores fornecidos, sem depender de alterações em um contêiner. O formato GTM exibido pelo Ads também é suportado na plataforma atual; não é necessário acrescentá-lo à instalação direta.
+`assets/js/tracking.js`, incluído nas 29 páginas antes de `consent.js`, carrega uma única biblioteca `gtag.js` pelo ID `AW-18578424521`. A configuração entregue pelo Google associa a mesma tag a `G-KE6TEXY684` e ao identificador `GTM-TDWJSW67`.
 
 Após consentimento, a tag é configurada uma única vez por página. Um clique em link de WhatsApp executa o equivalente ao snippet recebido:
 
@@ -31,11 +31,11 @@ gtag('event', 'conversion', {
 });
 ```
 
-O código usa delegação de eventos; não é necessário inserir `onclick` ou `gtag_report_conversion` em cada botão. Cliques nos ícones internos dos links também funcionam. A navegação original, incluindo abertura em nova aba, é preservada.
+O listener delegado cobre o link e os ícones internos. Os CTAs do blog abrem o WhatsApp em nova aba para que o artigo continue processando a fila enquanto a biblioteca carrega.
 
 - Nenhuma conversão é enviada ao simplesmente carregar ou navegar por páginas.
-- Links de cadastro dentro do formulário de parceiros são excluídos.
-- Links de telefone geram somente o evento local `contact_click`, sem usar a conversão de WhatsApp.
+- O envio e a reabertura da mensagem de cadastro de parceiros ficam fora dos eventos de contato e conversão.
+- Links elegíveis de WhatsApp e telefone geram um `contact_click` apenas no GA4 quando há consentimento analítico. A conversão de Ads permanece exclusiva do WhatsApp e requer consentimento publicitário.
 - O clique indica intenção de contato, sem comprovar mensagem enviada, atendimento ou agendamento.
 - Não há envio de valor monetário pelo JavaScript; o valor de R$ 1 é a configuração mostrada no Ads, não uma receita confirmada. Revisar esse valor quando houver uma estimativa do valor de cada contato.
 - Não instalar outra conversão do mesmo clique no GTM nem importar uma cópia como conversão principal via GA4. Se a medição migrar para GTM, remover o disparo direto antes de publicar a nova configuração.
@@ -44,26 +44,32 @@ O código usa delegação de eventos; não é necessário inserir `onclick` ou `
 
 A integração usa o modo básico: a biblioteca externa só é solicitada depois da aceitação. Antes disso, os quatro estados de consentimento ficam negados. Após aceitação, `analytics_storage`, `ad_storage` e `ad_user_data` são concedidos; `ad_personalization` continua negado, com sinais de publicidade personalizada desativados na configuração.
 
-A escolha é salva em `site_measurement_consent_v1`. O aviso antigo (`cookie_consent`) não autoriza a nova finalidade. O rodapé permite rever a escolha. Revogar envia a atualização de consentimento e recarrega a página para descarregar a biblioteca. Com armazenamento bloqueado, a escolha funciona durante a página atual. Cookies já gravados podem ser removidos pelo navegador.
+A escolha é salva em `site_measurement_consent_v1`. O aviso atual concede as duas finalidades juntas. As permissões analítica e publicitária são verificadas separadamente ao emitir os eventos. O rodapé permite rever a escolha. As abas da mesma origem sincronizam a preferência e reavaliam o estado quando voltam ao primeiro plano ou ao histórico. Uma revogação envia a atualização à tag e descarrega a biblioteca com recarregamento quando a preferência pode ser recuperada após a navegação. Com armazenamento bloqueado, a escolha funciona na página atual.
 
-O evento local `contact_click` contém apenas `contact_method` (`whatsapp` ou `phone`) e `contact_placement` (`floating`, `header`, `footer`, `contact` ou `content`). Não incluímos URL do link, query string, texto da mensagem, telefone ou conteúdo de formulários nos eventos próprios. A tag do Google pode processar metadados de navegação e identificadores conforme sua configuração.
+O evento próprio `contact_click` vai para `G-KE6TEXY684` com `contact_method` (`whatsapp` ou `phone`) e `contact_placement` (`floating`, `header`, `footer`, `contact`, `hero`, `services`, `pricing`, `blog` ou `content`). A medição automática pode continuar gerando `click` de saída. Use `contact_click` com `contact_method=whatsapp` para contar contatos de WhatsApp no GA4.
+
+## Dados de formulário e configuração administrativa
+
+O formulário de parceiros monta a URL da mensagem apenas durante o envio ou a reabertura do WhatsApp. A URL fica fora dos atributos do HTML e dos eventos próprios. A submissão HTML fica desabilitada quando o JavaScript do formulário está indisponível.
+
+`gtag('set', 'user_data', {})` declara que a integração não fornece dados pessoais para medição. Com a biblioteca real e requisições interceptadas, esse ajuste bloqueou os hits automáticos de dados de formulário e o hash do e-mail fictício no Ads. A configuração remota do Google ainda oferece coleta automática. A produção precisa do ajuste administrativo e de nova inspeção da rede antes de considerar a coleta resolvida.
+
+1. Na Google Tag associada ao Ads, revise **Permitir recursos de dados fornecidos pelo usuário** e desative a detecção automática. Se a conta mantiver essa coleta para outro fluxo autorizado, exclua o formulário `[data-professional-form]` e seus campos. Revise **Interações com formulários** na detecção automática e confirme a ausência de requisições `form-data`. [Configuração da Google Tag](https://support.google.com/tagmanager/answer/17326492?hl=en) · [Detecção automática no Ads](https://support.google.com/google-ads/answer/13258081?hl=en)
+2. Em **Google Ads → Metas → Conversões**, revise **Conversões otimizadas** para `Click_whatsapp` e desative o recurso para essa ação se a coleta não for autorizada. Preserve a ação de conversão de clique e seu rótulo. [Conversões otimizadas](https://support.google.com/google-ads/answer/13258081?hl=en)
+3. No fluxo GA4 `G-KE6TEXY684`, revise os cliques de saída e a redação do parâmetro de URL `text` como proteção adicional. Confirme um `contact_click` por clique elegível no DebugView. Preserve esse evento para análise no GA4 e a ação direta para atribuição no Ads. [Redação de dados](https://support.google.com/analytics/answer/13544947?hl=pt-BR) · [DebugView](https://support.google.com/analytics/answer/7201382?hl=pt-BR)
 
 ## Publicação e validação pendentes
 
-O pacote `deploy/sandra-barreto-site-hostgator-v1.1.0.zip` contém os 127 arquivos publicáveis da release, com a medição direta. Extrair seu conteúdo diretamente na pasta do domínio, após fazer backup do site publicado. A release no Git não realiza implantação automática na hospedagem.
+O ZIP `deploy/sandra-barreto-site-hostgator-v1.1.0.zip` documenta a release anterior a estas correções. A revisão local precisa de um novo pacote quando a publicação for autorizada.
 
-1. Publicar `index.html`, `pages/` e `assets/` atualizados na pasta do domínio. Não reutilizar os ZIPs das releases anteriores, que não contêm esta integração. O site também utiliza `robots.txt` e `sitemap.xml` já existentes.
-2. Abrir o domínio publicado no Tag Assistant e aceitar os cookies. Conferir o destino `AW-18578424521`.
-3. Confirmar que carregar a página não dispara a conversão. Clicar no WhatsApp e conferir um envio com o rótulo `TDHQCOPNv7kdEMmF8ZpF`.
-4. Testar novamente em sessão nova recusando os cookies: a biblioteca e a conversão não devem carregar. Conferir também revogação e uma página interna.
-5. Conferir no Ads se a campanha usa a meta Contatos com a ação principal `Click_whatsapp`. A atualização do diagnóstico pode levar até 48 horas. Cliques locais sem origem em anúncio não garantem uma conversão atribuída nos relatórios.
-
-A instalação local não publica arquivos na HostGator, não altera automaticamente o painel do Ads e não ativa campanhas.
+1. Validar no Tag Assistant uma inicialização por página, um acionamento Ads por clique e o rótulo `TDHQCOPNv7kdEMmF8ZpF`. Repetir com recusa e revogação em duas abas.
+2. Conferir no Ads a meta **Contatos** e a ação principal `Click_whatsapp`. Validar a atribuição com tráfego real nos relatórios da conta.
+3. Confirmar a URL final `https://www.sandrabarreto.com.br/` e a preservação de `gclid`, `gbraid` e `wbraid` em eventuais redirecionamentos da hospedagem. O redirecionamento legado do site já preserva a query. Links internos comuns antes do aceite continuam podendo perder os parâmetros, que o site não armazena para fins publicitários antes do consentimento.
 
 ## Verificação local
 
 - `py scripts/validate-site.py`: estrutura, links, imagens, âncoras e metadados das 29 páginas.
-- `py scripts/validate-tracking.py`: Chrome local com Playwright; testa aceite, recusa, persistência, revogação, exclusão de parceiros, telefone sem conversão de WhatsApp, ausência de conversão ao carregar páginas, destino exato do evento e seis larguras de tela.
+- `py scripts/validate-tracking.py` executa o Chrome local com Playwright para verificar destinos, consentimento, cadastro de parceiros, cliques no blog com biblioteca lenta e seis larguras de tela.
 
 O teste de navegador intercepta solicitações externas e simula a resposta da biblioteca. Ele não envia conversões ao Google e não substitui o teste no Tag Assistant após a publicação.
 
