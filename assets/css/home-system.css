@@ -79,6 +79,10 @@
   :root { --column-space: min(6vw, 7rem); }
 }
 
+@media (min-width: 120rem) {
+  :root { font-size: clamp(100%, 100vw / 120, 200%); }
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: var(--header-height); }
 body, figure, h1, h2, h3, p { margin: 0; }
