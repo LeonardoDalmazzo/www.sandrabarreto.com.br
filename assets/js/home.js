@@ -69,6 +69,7 @@
     }
 
     message(data) {
+      if (data.quote) return `Quanto custa ${data.quote}?`;
       if (data.booking) return `Gostaria de agendar um horário para ${data.booking}.`;
       if ('question' in data) return 'Tenho uma dúvida sobre os serviços.';
       if ('availability' in data) return 'Quero consultar os horários disponíveis.';
