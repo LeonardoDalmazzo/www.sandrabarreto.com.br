@@ -14,7 +14,7 @@ $nomePacote = "sandra-barreto-site-hostgator-v$Versao.zip"
 $destinoPacote = Join-Path $pastaDeploy $nomePacote
 $destinoTemporario = Join-Path $pastaDeploy ".tmp-$nomePacote"
 
-$itensPublicacao = @('index.html', 'pages', 'assets', 'robots.txt', 'sitemap.xml')
+$itensPublicacao = @('index.html', 'pages', 'assets', 'api', 'robots.txt', 'sitemap.xml')
 
 # Confere todos os arquivos publicaveis, incluindo paginas e recursos locais.
 $entradasObrigatorias = @(
