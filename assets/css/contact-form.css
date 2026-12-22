@@ -1,0 +1,58 @@
+.contact {
+  background: radial-gradient(ellipse at 16% 130%, #244f95, transparent 61%), var(--ocean);
+  color: var(--paper);
+}
+
+.contact :is(.kicker, .section-title em) { color: var(--accent-light); }
+.contact .copy { max-width: 28rem; color: var(--on-dark); margin-block-end: var(--s8); }
+
+.mail-form {
+  display: grid;
+  gap: var(--s4);
+  background: var(--paper);
+  color: var(--ink);
+  padding: clamp(1.25rem, 3.2vw, 3rem);
+  border-radius: var(--round);
+  font-size: var(--size-label);
+}
+
+.mail-form h3 {
+  font-size: clamp(1.45rem, 2.2vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -.04em;
+  line-height: 1.15;
+}
+
+.mail-field { min-width: 0; }
+.mail-field label { font-weight: 600; }
+.mail-field label span { font-weight: 400; }
+.mail-field :is(input, textarea) {
+  display: block;
+  width: 100%;
+  margin-block-start: var(--s2);
+  padding: .8rem var(--s4);
+  font-size: 1rem;
+  border-radius: calc(var(--round) / 2);
+  border: var(--border);
+  background: var(--field);
+}
+
+.mail-field textarea { resize: vertical; min-height: 6.5rem; }
+.mail-field ::placeholder { color: #586b86; }
+.mail-field [aria-invalid] { border-color: var(--error); }
+.mail-field [data-error-for], .mail-status[data-error] { color: var(--error); }
+.mail-check { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+#mail-notice { font-size: var(--size-caption); color: var(--ink-muted); }
+.mail-form .button:disabled { cursor: wait; opacity: .65; }
+.mail-form .button:hover { background: var(--ink); }
+.mail-status { color: var(--success); font-weight: 600; }
+.mail-status:empty, .mail-form [hidden] { display: none; }
+.mail-form .text-link { min-width: 0; }
+
+@media (min-width: 46rem) {
+  .contact .columns { --columns: 1fr 1.2fr; }
+}
+
+@media (min-width: 57rem) {
+  .contact .columns { --columns: 1fr 1fr; }
+}
