@@ -2,13 +2,29 @@
 
 Este projeto usa SemVer. Mudancas relevantes sao agrupadas por tipo de Conventional Commit, da versao mais recente para a mais antiga.
 
-## Não publicado — previsão v1.2.0
+## v1.2.0 - 2026-12-22
+
+### Metadados
+
+- Estado: release registrada em `main` a pedido, ainda não aprovada; publicação na HostGator pendente.
+- Tag: `v1.2.0`.
+- Artefato: `deploy/sandra-barreto-site-hostgator-v1.2.0.zip`.
+
+### Funcionalidades (feat)
 
 - Reconstrói a página inicial com fotos e tipografia locais, preços expansíveis, horários de terça a sábado e acesso ao WhatsApp no cabeçalho e em cada serviço.
-- Anima as duas curvas da capa em ciclos contínuos, com pausa fora da tela e versão estática para movimento reduzido.
 - Oferece contato alternativo por e-mail em PHP com validação, limite de tentativas e bloqueio de duplicatas. A hospedagem precisa configurar o destinatário.
-- Preserva os acessos às páginas internas e incorpora os ajustes de consentimento, medição e retorno ao topo.
-- Inclui testes da home e do contato. O gerador de pacotes da HostGator passa a incluir a pasta `api/`.
+- Incorpora os ajustes de consentimento, medição e retorno ao topo, preservando o acesso às páginas internas.
+
+### Correções (fix)
+
+- Anima as duas curvas da capa em ciclos contínuos, com pausa fora da tela e versão estática para movimento reduzido.
+- Exibe o aviso de cookies após três segundos e o mantém fixo na parte inferior da tela.
+
+### Testes e empacotamento
+
+- Inclui verificações automatizadas da home, do contato, do consentimento e do layout responsivo.
+- Atualiza o gerador de pacotes da HostGator para incluir a pasta `api/`.
 
 ## v1.1.0 - 2026-11-16
 
