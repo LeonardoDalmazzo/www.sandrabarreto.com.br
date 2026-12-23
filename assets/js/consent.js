@@ -3,6 +3,8 @@
   'use strict';
   const banner = document.querySelector('[data-cookie-banner]');
   if (!banner) return;
+  const initialDelayMs = 3000;
+  let pendingBanner;
   // O aviso antigo não citava publicidade. Solicitar uma nova escolha.
   const storageKey = 'site_measurement_consent_v1';
   const readChoice = () => {
@@ -26,12 +28,14 @@
   const updateOffset = () => document.body.style.setProperty('--cookie-height', `${banner.offsetHeight}px`);
   const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(updateOffset) : null;
   const show = () => {
+    clearTimeout(pendingBanner);
     banner.hidden = false;
     document.body.classList.add('has-cookie-banner');
     updateOffset();
     observer?.observe(banner);
   };
   const hide = () => {
+    clearTimeout(pendingBanner);
     banner.hidden = true;
     document.body.classList.remove('has-cookie-banner');
     observer?.disconnect();
@@ -84,6 +88,7 @@
       return permissions();
     }
   };
-  if (choice === null) show();
+  // Apenas o aviso é adiado. As permissões iniciais valem desde a abertura.
+  if (choice === null) pendingBanner = setTimeout(show, initialDelayMs);
   notify();
 })();

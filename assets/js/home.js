@@ -77,20 +77,6 @@
     }
   }
 
-  // Reabre as preferências junto ao rodapé, mantendo a posição de leitura.
-  const notice = document.querySelector('[data-cookie-banner]');
-  document.querySelector('[data-cookie-settings]').addEventListener('click', () => {
-    document.querySelector('.site-footer').before(notice);
-    notice.querySelector('[data-cookie-reject]').focus({ preventScroll: true });
-    notice.scrollIntoView({ block: 'nearest' });
-  });
-
-  notice.addEventListener('click', event => {
-    if (notice.closest('main') && event.target.closest('button')) {
-      document.getElementById('servicos').focus({ preventScroll: event.detail !== 0 });
-    }
-  });
-
   document.querySelectorAll('a[href^="https://wa.me/"]').forEach(link => new WhatsAppBooking(link));
   new SectionNavigation(document.querySelector('[data-header]'));
   if ('IntersectionObserver' in window) new HomeMotion(document.querySelector('.hero'));

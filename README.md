@@ -60,7 +60,7 @@ Edite a home em `index.html`, mantendo horários e preços alinhados com o JSON-
 - Os botões de agendamento da home abrem o WhatsApp. O formulário oferece contato por e-mail e preserva o texto em caso de falha no envio assíncrono.
 - Perguntas frequentes com `details` e `summary`, funcionando sem JavaScript.
 - Seis avaliações, setas, indicadores, pausa e respeito à preferência de movimento reduzido.
-- Consentimento explícito para medição de anúncios, com aceitação, recusa e preferências no rodapé. Uma nova escolha é solicitada a quem usou o aviso antigo.
+- Sem uma escolha salva, o aviso de cookies aparece na parte inferior da tela após 3 segundos. O botão “Preferências de cookies” no rodapé abre o aviso imediatamente. A medição de anúncios depende da aceitação.
 - Links antigos como `#manicure`, `#moema` e `#post-5` encaminham para as novas páginas.
 - Cadastro de parceiros prepara uma mensagem para o WhatsApp. O visitante confirma o envio lá. **Não existe recebimento automático, banco de cadastros ou painel administrativo.**
 
