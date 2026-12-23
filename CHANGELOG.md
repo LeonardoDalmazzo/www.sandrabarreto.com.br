@@ -2,6 +2,19 @@
 
 Este projeto usa SemVer. Mudancas relevantes sao agrupadas por tipo de Conventional Commit, da versao mais recente para a mais antiga.
 
+## v1.3.0 - 2026-12-22
+
+### Metadados
+
+- Estado: release SemVer publicada no Git; publicação na HostGator pendente.
+- Tag: `v1.3.0`.
+- Artefato: `deploy/sandra-barreto-site-hostgator-v1.3.0.zip`.
+
+### Funcionalidades (feat)
+
+- Adiciona uma página completa de serviços com descrições, valores, categorias e chamadas para agendamento pelo WhatsApp.
+- Inclui a página de serviços no sitemap e direciona a navegação da home para os atendimentos detalhados.
+
 ## v1.2.0 - 2026-12-22
 
 ### Metadados
