@@ -14,14 +14,20 @@ $nomePacote = "sandra-barreto-site-hostgator-v$Versao.zip"
 $destinoPacote = Join-Path $pastaDeploy $nomePacote
 $destinoTemporario = Join-Path $pastaDeploy ".tmp-$nomePacote"
 
-$itensPublicacao = @('index.html', 'pages', 'assets', 'api', 'robots.txt', 'sitemap.xml')
+$itensPublicacao = @('index.html', 'servicos.html', 'pages', 'assets', 'api', 'robots.txt', 'sitemap.xml')
 
 # Confere todos os arquivos publicaveis, incluindo paginas e recursos locais.
 $entradasObrigatorias = @(
     foreach ($item in $itensPublicacao) {
         $caminho = Join-Path $raizProjeto $item
-        Get-ChildItem -LiteralPath $caminho -File -Recurse | ForEach-Object {
-            $_.FullName.Substring($raizProjeto.Length + 1).Replace('\', '/')
+
+        if (Test-Path -LiteralPath $caminho -PathType Leaf) {
+            (Get-Item -LiteralPath $caminho).FullName.Substring($raizProjeto.Length + 1).Replace('\', '/')
+        }
+        else {
+            Get-ChildItem -LiteralPath $caminho -File -Recurse | ForEach-Object {
+                $_.FullName.Substring($raizProjeto.Length + 1).Replace('\', '/')
+            }
         }
     }
 )
