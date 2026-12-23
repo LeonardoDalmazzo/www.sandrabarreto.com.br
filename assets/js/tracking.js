@@ -1,29 +1,30 @@
-/* Google Ads em modo básico: a tag só carrega após aceitação dos cookies. */
+/* Google Tag em modo básico, com destinos separados para Ads e Analytics. */
 (() => {
   'use strict';
   const googleAdsId = 'AW-18578424521';
+  const analyticsId = 'G-KE6TEXY684';
   const whatsappConversion = `${googleAdsId}/TDHQCOPNv7kdEMmF8ZpF`;
-  let enabled = false;
   let loaded = false;
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
 
-  const consentState = granted => ({
-    analytics_storage: granted ? 'granted' : 'denied',
-    ad_storage: granted ? 'granted' : 'denied',
-    ad_user_data: granted ? 'granted' : 'denied',
+  const consentState = ({ analytics = false, ads = false } = {}) => ({
+    analytics_storage: analytics ? 'granted' : 'denied',
+    ad_storage: ads ? 'granted' : 'denied',
+    ad_user_data: ads ? 'granted' : 'denied',
     // O site divulga serviços de saúde; não habilitamos publicidade personalizada.
     ad_personalization: 'denied'
   });
 
-  window.gtag('consent', 'default', consentState(false));
+  window.gtag('consent', 'default', consentState());
   window.gtag('set', 'ads_data_redaction', true);
+  // A medição de cliques não deve usar dados fornecidos nos formulários.
+  window.gtag('set', 'user_data', {});
 
-  document.addEventListener('site:consent-changed', event => {
-    enabled = event.detail.accepted === true;
-    window.gtag('consent', 'update', consentState(enabled));
-    if (!enabled || loaded) return;
+  document.addEventListener('site:consent-changed', ({ detail }) => {
+    window.gtag('consent', 'update', consentState(detail));
+    if (loaded || (!detail.analytics && !detail.ads)) return;
     loaded = true;
     window.gtag('js', new Date());
     window.gtag('config', googleAdsId, { allow_ad_personalization_signals: false });
@@ -34,7 +35,7 @@
   });
 
   document.addEventListener('click', event => {
-    if (!enabled || !(event.target instanceof Element)) return;
+    if (!(event.target instanceof Element)) return;
     const link = event.target.closest('a[href]');
     // Mensagens de cadastro profissional não são contatos de pacientes.
     if (!link || link.closest('[data-professional-form]')) return;
@@ -45,20 +46,28 @@
     const telephone = url.protocol === 'tel:';
     if (!whatsapp && !telephone) return;
 
-    let placement = 'content';
-    if (link.matches('.whatsapp-float')) placement = 'floating';
-    else if (link.closest('header')) placement = 'header';
-    else if (link.closest('footer')) placement = 'footer';
-    else if (link.closest('#contato')) placement = 'contact';
+    const permissions = window.siteMeasurementConsent?.getPermissions();
+    if (permissions?.ads && whatsapp) {
+      window.gtag('event', 'conversion', { send_to: whatsappConversion });
+    }
+    if (!permissions?.analytics) return;
 
-    // Não enviar URL, query string, texto da mensagem ou dados dos formulários.
-    window.dataLayer.push({
-      event: 'contact_click',
+    window.gtag('event', 'contact_click', {
+      send_to: analyticsId,
       contact_method: whatsapp ? 'whatsapp' : 'phone',
-      contact_placement: placement
+      contact_placement: contactPlacement(link)
     });
-    // Equivalente ao snippet fornecido pelo Ads, sem alterar a navegação do link.
-    // Telefone é apenas um evento local até existir uma conversão própria.
-    if (whatsapp) window.gtag('event', 'conversion', { send_to: whatsappConversion });
   });
+
+  function contactPlacement(link) {
+    if (link.matches('.whatsapp-float')) return 'floating';
+    if (link.closest('header')) return 'header';
+    if (link.closest('footer')) return 'footer';
+    if (link.closest('#contato')) return 'contact';
+    if (link.closest('.hero')) return 'hero';
+    if (link.closest('#servicos')) return 'services';
+    if (link.closest('#valores')) return 'pricing';
+    if (link.closest('#blog') || window.location.pathname.includes('/pages/blog/')) return 'blog';
+    return 'content';
+  }
 })();

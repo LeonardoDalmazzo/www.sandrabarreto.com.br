@@ -34,7 +34,10 @@
     symbol.classList.toggle('fa-xmark', open);
     if (restoreFocus) toggle.focus();
   }
-  toggle.addEventListener('click', () => setOpen(menu.hidden));
+  toggle.addEventListener('click', event => {
+    setOpen(menu.hidden);
+    if (!menu.hidden && event.detail === 0) menu.querySelector('a')?.focus();
+  });
   menu.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !menu.hidden) setOpen(false, true);
@@ -45,5 +48,6 @@
   document.addEventListener('focusin', event => {
     if (!menu.hidden && !event.target.closest('.site-header')) setOpen(false);
   });
-  window.matchMedia('(min-width: 1200px)').addEventListener('change', () => setOpen(false));
+  const desktop = toggle.dataset.desktopWidth || '1200px';
+  window.matchMedia(`(min-width: ${desktop})`).addEventListener('change', () => setOpen(false));
 })();
