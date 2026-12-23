@@ -2,6 +2,18 @@
 
 Este projeto usa SemVer. Mudancas relevantes sao agrupadas por tipo de Conventional Commit, da versao mais recente para a mais antiga.
 
+## v1.3.1 - 2026-12-22
+
+### Metadados
+
+- Estado: pacote corrigido e release SemVer publicada no Git; publicação na HostGator pendente.
+- Tag: `v1.3.1`.
+- Artefato: `deploy/sandra-barreto-site-hostgator-v1.3.1.zip`.
+
+### Correções (fix)
+
+- Inclui `servicos.html` no pacote de deploy e faz o gerador validar a presença de arquivos HTML na raiz.
+
 ## v1.3.0 - 2026-12-22
 
 ### Metadados

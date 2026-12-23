@@ -138,4 +138,4 @@ Cada release deve manter a mesma versao nestes pontos:
 
 O desenvolvimento segue `feature/*` ou `fix/*` → `develop` → `main`. Valide a `develop` e atualize o changelog antes de integrar uma release em `main`. O gerador recebe a versao sem `v`, verifica o conteudo do ZIP e impede sobrescrever pacotes existentes. Gerar um pacote nao cria commit, tag nem publica o site.
 
-Consulte [deploy/README.md](deploy/README.md) para o fluxo de empacotamento e as instrucoes de publicacao. A versao atual no Git e `1.3.0`, com tag `v1.3.0` e pacote `deploy/sandra-barreto-site-hostgator-v1.3.0.zip`. A publicação na hospedagem e feita separadamente. As releases `v1.0.0`, `v1.0.1`, `v1.0.2`, `v1.1.0` e `v1.2.0` permanecem no historico.
+Consulte [deploy/README.md](deploy/README.md) para o fluxo de empacotamento e as instrucoes de publicacao. A versao atual no Git e `1.3.1`, com tag `v1.3.1` e pacote `deploy/sandra-barreto-site-hostgator-v1.3.1.zip`. A publicação na hospedagem e feita separadamente. As releases `v1.0.0`, `v1.0.1`, `v1.0.2`, `v1.1.0`, `v1.2.0` e `v1.3.0` permanecem no historico.
