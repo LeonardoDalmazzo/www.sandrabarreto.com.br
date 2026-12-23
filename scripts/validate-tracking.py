@@ -218,7 +218,8 @@ def verify_tracking(browser, base):
         libraries, errors = intercept_network(context, base)
         home = context.new_page()
         home.goto(base + '/')
-        assert home.locator('[data-cookie-banner]').is_visible()
+        banner = home.locator('[data-cookie-banner]')
+        assert banner.is_hidden()
         defaults = [command[2] for command in commands(home) if command[:2] == ['consent', 'default']]
         assert len(defaults) == 1
         assert_consent(defaults[0], 'denied')
@@ -228,7 +229,9 @@ def verify_tracking(browser, base):
 
         home.evaluate("localStorage.setItem('cookie_consent', 'true')")
         home.reload()
-        assert home.locator('[data-cookie-banner]').is_visible()
+        assert banner.is_hidden()
+        banner.wait_for(state='visible', timeout=6000)
+        assert libraries == []
         home.locator('[data-cookie-reject]').click()
         home.reload()
         assert home.locator('[data-cookie-banner]').is_hidden()
@@ -273,12 +276,17 @@ def verify_consent_sync(browser, base):
     with closing(browser.new_context(service_workers='block')) as context:
         libraries, errors = intercept_network(context, base)
         first = context.new_page()
+        second = context.new_page()
+        second.clock.install()
         first.goto(base + '/')
+        second.goto(base + '/')
+        first.locator('[data-cookie-settings]').click()
+        first.locator('[data-cookie-reject]').wait_for(state='visible', timeout=1000)
         first.locator('[data-cookie-accept]').click()
         assert_tag_ready(first)
-        second = context.new_page()
-        second.goto(base + '/')
         assert_tag_ready(second)
+        second.clock.fast_forward(3500)
+        assert second.locator('[data-cookie-banner]').is_hidden()
         before = [page.evaluate("JSON.parse(sessionStorage.getItem('testConsentUpdates')).length")
                   for page in (first, second)]
         first.locator('[data-cookie-settings]').click()
@@ -420,18 +428,29 @@ def verify_partner_form(browser, base):
 
 
 def verify_storage_and_layout(browser, base):
-    with closing(browser.new_context(service_workers='block')) as context:
+    with closing(browser.new_context(service_workers='block', reduced_motion='reduce')) as context:
         _, errors = intercept_network(context, base)
         context.add_init_script("Object.defineProperty(window, 'localStorage', {get() {throw new Error('blocked')}})")
         page = context.new_page()
-        for width in (320, 390, 768, 1024, 1440, 1920):
-            page.set_viewport_size({'width': width, 'height': 900})
-            page.goto(base + '/')
-            assert page.locator('[data-cookie-banner]').is_visible()
+        page.clock.install()
+        page.goto(base + '/')
+        banner = page.locator('[data-cookie-banner]')
+        page.clock.fast_forward(2000)
+        assert banner.is_hidden()
+        page.clock.fast_forward(1100)
+        assert banner.is_visible()
+        assert banner.evaluate("el => getComputedStyle(el).position") == 'fixed'
+        for width, height in ((320, 568), (390, 844), (768, 1024), (1024, 768), (1440, 900), (1920, 1080)):
+            page.set_viewport_size({'width': width, 'height': height})
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+            notice = banner.bounding_box()
+            assert abs(notice['y'] + notice['height'] - height) < 1, notice
             for selector in ('[data-cookie-accept]', '[data-cookie-reject]'):
                 box = page.locator(selector).bounding_box()
                 assert box['x'] >= 0 and box['x'] + box['width'] <= width, (width, box)
+                assert box['y'] + box['height'] <= height, (height, box)
+        floating = home_floating_button(page).bounding_box()
+        assert floating['y'] + floating['height'] <= banner.bounding_box()['y']
         page.locator('[data-cookie-accept]').click()
         assert_tag_ready(page)
         assert page.locator('[data-cookie-banner]').is_hidden()
